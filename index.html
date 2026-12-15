@@ -458,7 +458,7 @@ X.signOut=async function(){try{await auth.signOut()}catch(e){location.reload()}}
 X.entryFor=function(){return X.role==='owner'?'admin':X.role==='editor'?'teacher':'student'};
 
 /* ---- barra fina no topo ---- */
-X.bar=function(){if(!X.ok)return'';return '<div class="fbbar"><span>Usuário: <b>'+esc(X.username)+'</b> · '+esc(roleName(X.role))+'</span><span><button class="s" data-act="fb-diag">Diagnóstico</button><button data-act="fb-out">Sair</button></span>'+(X.quota?'<div class="q"><b>Limite diário gratuito do Firebase atingido.</b> O app volta a salvar e sincronizar amanhã (o limite zera por dia). Tente de novo mais tarde.</div>':'')+'</div>'};
+X.bar=function(){if(!X.ok)return'';return '<div class="fbbar"><span>Usuário: <b>'+esc(X.username)+'</b> · '+esc(roleName(X.role))+'</span><span>'+((X.role==='owner'||X.role==='editor')?'<button class="s" data-act="ent-out">Trocar de perfil</button>':'')+'<button class="s" data-act="fb-diag">Diagnóstico</button><button data-act="fb-out">Sair</button></span>'+(X.quota?'<div class="q"><b>Limite diário gratuito do Firebase atingido.</b> O app volta a salvar e sincronizar amanhã (o limite zera por dia). Tente de novo mais tarde.</div>':'')+'</div>'};
 X.diagModal=function(){return '<h3>Diagnóstico da conexão</h3>'+X.diagHtml()+'<div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn sec" data-act="mclose">Fechar</button></div>'};
 
 /* ---- aviso: pontos de estudo autodeclarados ---- */
@@ -4411,7 +4411,7 @@ function fbEnsure(role){const k=S.uid;if(!S.fbEns&&!S.fbEnsErr){S.fbEns=1;DB.set
 function teacherAccess(){return fbOn()?fbEnsure('teacher'):teacherAccess0()}
 function adminAccess(){return fbOn()?fbEnsure('admin'):adminAccess0()}
 function onboarding(){if(fbOn()){const g=FBX.onboardGate();if(g)return g;return onboarding0().replace(/<\/div><\/div>$/,FBX.recoveryLink()+'</div></div>')}return onboarding0()}
-ACT['fb-out']=async()=>{try{if(S.priv&&S.dirty)await flush()}catch(e){}if(S.mr){try{await DB.del('mr_p/'+S.uid)}catch(e){}}try{sessionStorage.clear()}catch(e){}FBX.signOut()};
+ACT['fb-out']=async()=>{try{if(S.priv&&S.dirty)await flush()}catch(e){}if(S.mr){try{await DB.del('mr_p/'+S.uid)}catch(e){}}try{sessionStorage.clear()}catch(e){}S.entry=null;await FBX.signOut();location.reload()};
 ACT['fb-diag']=()=>openModal(FBX.diagModal());
 ACT['fb-reload']=()=>location.reload();
 ACT['fb-sol-send']=guard(async()=>{try{await FBX.sendSol(val('sol-nick'),val('sol-msg'));toast('Solicitação enviada.','ok')}catch(e){fbErr(e)}});
