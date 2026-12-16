@@ -482,7 +482,7 @@ X.init=function(){return new Promise(resolve=>{window.__fbResolve=resolve;
 
 X.real=function(){return makeReal()};
 X.signOut=async function(){try{await auth.signOut()}catch(e){location.reload()}};
-X.entryFor=function(){return X.role==='owner'?'admin':X.role==='editor'?'teacher':'student'};
+X.entryFor=function(){if(X.role==='owner')return 'admin';if(X.role==='editor'||X.sol)return 'teacher';let e=null;try{e=sessionStorage.getItem('ss_entry')}catch(x){}return e==='teacher'?'teacher':'student'};
 
 /* ---- barra fina no topo ---- */
 X.bar=function(){if(!X.ok||!X.quota)return'';return '<div class="fbbar"><div class="q"><b>Limite diário gratuito do Firebase atingido.</b> O app volta a salvar e sincronizar amanhã (o limite zera por dia). Tente de novo mais tarde.</div></div>'};
@@ -2086,7 +2086,7 @@ async function boot(){clearInterval(S.mrIv);S.mrIv=null;S.mrOn=false;setMascot()
  let fbm=null;if(!S.forceLocal&&window.FBX){if(!window.__fbInit)window.__fbInit=FBX.init();fbm=await window.__fbInit}
  if(fbm&&fbm.firebase){DB.real=FBX.real();S.local=false;S.uid=FBX.uid;S.canEdit=FBX.role==='owner'||FBX.role==='editor';S.isOwner=FBX.role==='owner';S.canWrite=true;FBX.rerender=softRender;FBX.listen()}
  else{DB.real=null;S.local=true;S.localWhy='teste, sem Firebase';S.uid=tryLS.get('ss_luid')||'s1';S.canEdit=S.uid.startsWith('prof')||S.uid==='adm';S.isOwner=S.uid==='adm';S.canWrite=true}
- S.mode=S.canEdit&&tryLS.get('ss_mode')!=='student'?'admin':'student';entInit();
+ S.mode=S.canEdit&&(!S.local&&window.FBX&&FBX.ok?(function(){let e=null;try{e=sessionStorage.getItem('ss_entry')}catch(x){}return e!=='student'})():tryLS.get('ss_mode')!=='student')?'admin':'student';entInit();
  const need=COLLS_ALL;let t=setTimeout(()=>{if(!S.ready){S.ready=true;S.slow=true;render()}},9000);
  need.forEach(c=>{S.subs.push(DB.listen(c,(m,err)=>{if(err&&!S.errShown){S.errShown=1;toast('Falha ao ler dados ('+c+'): '+(err.code||err.message),'err')}
   if(c==='cfg'){S.raw.cfg=m}else S.raw[c]=m;S.loadedSet[c]=true;rebuild();if(c==='grades'||c==='priv'){try{mrRewSync()}catch(e){console.error(e)}}if(!S.ready&&need.every(k=>S.loadedSet[k])){S.ready=true;clearTimeout(t);S.slow=false;initView();render()}else if(S.ready)softRender()}))});
@@ -4334,7 +4334,7 @@ function entLoad(){try{return JSON.parse(sessionStorage.getItem('ss_ok')||'{}')|
 function owns(k){return !!S.uid&&(k===S.uid||String(k).indexOf(S.uid+'~')===0)}
 function entInit(){S.entUid=S.uid;let e=null;try{e=sessionStorage.getItem('ss_entry')}catch(x){}S.entry=ENT_ROLES[e]?e:null;const o=entLoad();
  S.meS=o.s;S.meT=o.t;S.meA=o.a;S.auth={s:!!(o.s&&owns(o.s)),t:!!(o.t&&owns(o.t)),a:!!(o.a&&owns(o.a))};if(!S.auth.s)S.meS=null;if(!S.auth.t)S.meT=null;if(!S.auth.a)S.meA=null;
- if(window.FBX&&FBX.ok&&!S.local){S.meS=S.meT=S.meA=S.uid;S.auth={s:true,t:true,a:true};let au=null;try{au=sessionStorage.getItem('ss_entry_auto')}catch(e){}if(!S.entry||au==='1'){S.entry=FBX.entryFor();entSetEntry(S.entry);try{sessionStorage.setItem('ss_entry_auto','1')}catch(e){}}}
+ if(window.FBX&&FBX.ok&&!S.local){S.meS=S.meT=S.meA=S.uid;S.auth={s:true,t:true,a:true};let au=null;try{au=sessionStorage.getItem('ss_entry_auto')}catch(e){}S.entry=FBX.entryFor();entSetEntry(S.entry);}
  if(S.loadedSet&&S.loadedSet.priv)syncPriv()}
 function entSetOk(r,k){const o=entLoad();o[OKK[r]]=k;try{sessionStorage.setItem('ss_ok',JSON.stringify(o))}catch(e){}
  if(r==='student'){S.meS=k;S.auth.s=true}else if(r==='teacher'){S.meT=k;S.auth.t=true}else{S.meA=k;S.auth.a=true}}
