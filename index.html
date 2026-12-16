@@ -380,7 +380,7 @@ X.dl={save({filename,data}){return new Promise((res,rej)=>{try{const b=new Blob(
 const GCSS='#fbgate{position:fixed;inset:0;z-index:99999;overflow:auto;background:#0f2a4a;color:#14233b;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}'+
 '#fbgate .gc{max-width:440px;margin:4vh auto 0;background:#fff;border-radius:20px;padding:22px 20px;box-shadow:0 10px 40px #0006}'+
 '#fbgate h1{font-size:1.35rem;margin:0 0 4px}#fbgate p{margin:6px 0}#fbgate .m{color:#5b6b82;font-size:.88rem}'+
-'#fbgate input[type=text],#fbgate input[type=password]{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #c8d3e3;border-radius:12px;margin:4px 0 10px}'+
+'#fbgate{color-scheme:light}#fbgate input[type=text],#fbgate input[type=password]{background:#fff;color:#14233b;width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #c8d3e3;border-radius:12px;margin:4px 0 10px}'+
 '#fbgate button{font:inherit;font-weight:700;padding:12px 16px;border-radius:12px;border:0;background:#1f6fd1;color:#fff;width:100%;margin:4px 0;cursor:pointer}'+
 '#fbgate button.s{background:#e8eef8;color:#14233b}#fbgate button:disabled{opacity:.55}'+
 '#fbgate .tabs{display:flex;gap:6px;margin:10px 0}#fbgate .tabs button{margin:0;padding:10px}#fbgate .tabs button.on{background:#14233b;color:#fff}'+
@@ -390,7 +390,7 @@ const GCSS='#fbgate{position:fixed;inset:0;z-index:99999;overflow:auto;backgroun
 '#fbgate code{background:#eef2f9;padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}#fbgate li{margin:3px 0}#fbgate ul{padding-left:20px;margin:6px 0}#fbgate label{display:block}'+
 '.fbbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#e8eef8;color:#14233b;padding:6px 12px;font-size:.8rem}.fbbar span{min-width:0;overflow-wrap:anywhere}.fbbar button{font:inherit;font-size:.8rem;font-weight:700;border:0;border-radius:8px;padding:5px 10px;background:#1f6fd1;color:#fff;cursor:pointer;margin-left:6px}.fbbar button.s{background:#fff;color:#14233b;border:1px solid #c8d3e3}.fbbar .q{flex-basis:100%;background:#fde8e6;color:#8a1c12;border-radius:8px;padding:6px 8px}';
 function gate(html){let g=$('#fbgate');if(!g){const st=document.createElement('style');st.textContent=GCSS;document.head.appendChild(st);g=document.createElement('div');g.id='fbgate';document.body.appendChild(g)}g.innerHTML='<div class="gc">'+html+'</div>';return g}
-function ungate(){const g=$('#fbgate');if(g)g.remove()}
+function ungate(){const g=$('#fbgate');if(g)g.remove();const l=$('#fbland');if(l)l.remove()}
 const head='<h1>🛟 Soldados Socorristas SC</h1>';
 const ptErr=e=>{const c=(e&&e.code)||'';const t={'auth/invalid-email':'O Firebase recusou o identificador interno (formato de e-mail). Veja o LEIA-ME: troque "aliasDomain" no firebase-config.js.','auth/user-not-found':'Nome de usuário ou senha incorretos.','auth/wrong-password':'Nome de usuário ou senha incorretos.','auth/invalid-credential':'Nome de usuário ou senha incorretos.','auth/email-already-in-use':'Esse nome de usuário já está em uso. Escolha outro.','auth/weak-password':'Senha fraca: use pelo menos 6 caracteres.','auth/network-request-failed':'Sem conexão com a internet (ou o Firebase está bloqueado nesta rede).','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.','auth/operation-not-allowed':'Login por e-mail/senha não está ativado no Firebase (Authentication › Método de login).','auth/requires-recent-login':'Entre novamente para fazer esta troca.','permission-denied':'Permissão negada pelas regras do Firestore. Confira se publicou o arquivo firestore.rules.','resource-exhausted':'O limite diário gratuito do Firebase foi atingido. Volta a funcionar no próximo dia.'};return(t[c]||'')+(t[c]?' ':'')+'['+(c||(e&&e.message)||'erro')+']'};
 X.ptErr=ptErr;
@@ -408,26 +408,27 @@ function gateConfig(){gate(head+'<div class="wn"><b>Falta configurar o Firebase.
  $('#fb-local').onclick=()=>{X.mode='local';ungate();window.__fbResolve({local:true})}}
 
 let lockUntil=0,fails=0;
-function gateLogin(msg,kind,tab){tab=tab||X._tab||'in';X._tab=tab;
+function gateLogin(msg,kind,tab){if(!X._role){X.showLanding();return}
+ const role=X._role;tab=role==='admin'?'in':(tab||X._tab||'in');X._tab=tab;
  const up=tab==='up';
- const g=gate(head+'<p class="m">Entre com seu <b>nome de usuário</b> e senha.</p><div class="tabs"><button class="'+(!up?'on':'s')+'" id="fb-t-in">Entrar</button><button class="'+(up?'on':'s')+'" id="fb-t-up">Criar conta</button></div>'+(msg?'<div class="'+(kind||'er')+'">'+msg+'</div>':'')+
+ const g=gate(head+'<div class="m">Perfil: <b>'+({student:'Aluno',teacher:'Professor',admin:'Administrador'}[role])+'</b></div><p class="m">Entre com seu <b>nome de usuário</b> e senha.</p>'+(role==='admin'?'<div class="wn">A conta de administrador é a do proprietário, definida no Console do Firebase. Entre com o seu usuário e a sua senha pessoal.</div>':'<div class="tabs"><button class="'+(!up?'on':'s')+'" id="fb-t-in">Entrar</button><button class="'+(up?'on':'s')+'" id="fb-t-up">Criar conta</button></div>')+(msg?'<div class="'+(kind||'er')+'">'+msg+'</div>':'')+
  '<label>Nome de usuário<input id="fb-us" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ex.: joao.silva"></label>'+
  (up?'<div class="m" id="fb-prev"></div>':'')+
  '<label>Senha (mín. 6 caracteres)<input id="fb-pw" type="password" autocomplete="'+(up?'new-password':'current-password')+'"></label>'+
- (up?'<label>Repita a senha<input id="fb-pw2" type="password" autocomplete="new-password"></label><label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="fb-prof" style="margin-top:4px;width:20px;height:20px"><span class="m">Quero <b>solicitar cadastro como professor(a)</b> (o administrador vai aprovar ou rejeitar). Use uma conta separada da de aluno.</span></label><p class="m">Alunos: não é preciso e-mail. O nome de usuário é só para entrar; o <b>apelido</b> público do ranking você escolhe depois. <b>Guarde sua senha:</b> não há recuperação automática (veja “Perdi minha senha” depois de criar uma nova conta).</p>':'')+
+ (up?'<label>Repita a senha<input id="fb-pw2" type="password" autocomplete="new-password"></label>'+(role==='teacher'?'<div class="wn">Depois de criar a conta, você envia o <b>pedido de cadastro de professor</b>. O administrador aprova ou rejeita. Use uma conta separada da de aluno.</div>':'')+'<p class="m">Alunos: não é preciso e-mail. O nome de usuário é só para entrar; o <b>apelido</b> público do ranking você escolhe depois. <b>Guarde sua senha:</b> não há recuperação automática (veja “Perdi minha senha” depois de criar uma nova conta).</p>':'')+
  '<button id="fb-go">'+(up?'Criar conta':'Entrar')+'</button>'+
- '<details><summary class="m">Diagnóstico</summary>'+X.diagHtml()+'</details>');
+ '<button class="s" id="fb-back">← Trocar de perfil</button><details><summary class="m">Diagnóstico</summary>'+X.diagHtml()+'</details>');
  const us=()=>normUser($('#fb-us').value),pw=()=>$('#fb-pw').value||'';
- $('#fb-t-in').onclick=()=>gateLogin('','',"in");$('#fb-t-up').onclick=()=>gateLogin('','',"up");
+ if($('#fb-t-in')){$('#fb-t-in').onclick=()=>gateLogin('','',"in");$('#fb-t-up').onclick=()=>gateLogin('','',"up")}
+ $('#fb-back').onclick=()=>{X._role=null;X.showLanding()};
  if(up)$('#fb-us').oninput=()=>{const u=us();$('#fb-prev').textContent=u?('Seu nome de usuário será: '+u+(userOk(u)?'':'  (use 3 a 24 letras, números, ponto, hífen ou _)')):''};
  const busy=f=>async()=>{const bs=g.querySelectorAll('button');bs.forEach(b=>b.disabled=true);try{await f()}catch(e){if(!(e&&e.local))fails++;X.err=ptErr(e);gateLogin(esc(e&&e.local?e.message:ptErr(e)),'er',tab)}};
  $('#fb-go').onclick=busy(async()=>{
   if(now()<lockUntil)throw{local:1,message:'Muitas tentativas. Aguarde alguns segundos.'};
   const u=us(),p=pw();if(!userOk(u))throw{local:1,message:'Nome de usuário inválido: use 3 a 24 letras minúsculas, números, ponto, hífen ou _.'};
   if(up){if(p.length<6)throw{local:1,message:'A senha precisa ter ao menos 6 caracteres.'};if(p!==$('#fb-pw2').value)throw{local:1,message:'As senhas não coincidem.'};
-   if($('#fb-prof').checked){try{sessionStorage.setItem('ss_entry','teacher');sessionStorage.removeItem('ss_entry_auto')}catch(e){}}
-   await auth.createUserWithEmailAndPassword(toEmail(u),p)}
-  else{try{await auth.signInWithEmailAndPassword(toEmail(u),p)}catch(e){if(fails>=4){lockUntil=now()+30000;fails=0}throw e}}})}
+   await auth.createUserWithEmailAndPassword(toEmail(u),p);try{sessionStorage.setItem('ss_admok','1')}catch(e){}}
+  else{try{await auth.signInWithEmailAndPassword(toEmail(u),p);try{sessionStorage.setItem('ss_admok','1')}catch(e){}}catch(e){if(fails>=4){lockUntil=now()+30000;fails=0}throw e}}})}
 
 /* ---- carregar papel e documentos próprios; ficar ouvindo mudanças ---- */
 async function loadMe(u){X.uid=u.uid;X.username=fromEmail(u.email);X.role=null;X.err=null;
@@ -447,11 +448,15 @@ X.init=function(){return new Promise(resolve=>{window.__fbResolve=resolve;
   try{fs.settings({ignoreUndefinedProperties:true,experimentalAutoDetectLongPolling:true})}catch(e){}
   try{fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}}catch(e){X.err=ptErr(e);gateConfig();return}
  let first=true;
- auth.onAuthStateChanged(async u=>{
+ const startAuth=()=>auth.onAuthStateChanged(async u=>{
   if(!u){X.user=null;if(!first&&resolved){location.reload();return}first=false;gateLogin();return}
   first=false;X.user=u;
   try{await loadMe(u)}catch(e){gate(head+'<div class="er">Não foi possível ler o banco: '+esc(ptErr(e))+'</div>'+X.diagHtml()+'<button id="fb-rt">Tentar de novo</button><button class="s" id="fb-out">Sair</button>');$('#fb-rt').onclick=()=>location.reload();$('#fb-out').onclick=()=>auth.signOut();return}
-  finish()})})};
+  finish()});
+ (async()=>{
+  try{if(firebase.auth.Auth&&firebase.auth.Auth.Persistence)await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION)}catch(e){}
+  try{if(!localStorage.getItem('fbx_s2')){localStorage.setItem('fbx_s2','1');const u0=await new Promise(r=>{let un=null;un=auth.onAuthStateChanged(x=>{try{un&&un()}catch(e){}r(x)})});if(u0)await auth.signOut()}}catch(e){}
+  startAuth()})()})};
 
 X.real=function(){return makeReal()};
 X.signOut=async function(){try{await auth.signOut()}catch(e){location.reload()}};
@@ -543,6 +548,17 @@ X.adminPanel=function(){const D=X.data;const sol=Object.entries(D.sol||{}),rec=O
  h+='<div class="card col"><h3>Limites desta versão</h3><ul class="sm" style="margin:0;padding-left:18px"><li>O proprietário é definido <b>só no Console do Firebase</b>. Nenhum botão do app concede esse papel.</li><li>Professor só existe após <b>solicitação aprovada</b> por você; ele não consegue se promover.</li><li>Não há redefinição automática de senha. A recuperação é a transferência de progresso aprovada acima.</li><li>Pontos de estudo são autodeclarados (calculados no aparelho do aluno).</li><li>Quizzes privados de um professor não podem ser transferidos para outra conta.</li></ul></div>';
  return h};
 X._test={makeReal:makeReal,fs:()=>fs,auth:()=>auth};
+/* ---- tela inicial: escolha do perfil ANTES do login (igual à do app) ---- */
+X.showLanding=function(){const old=$('#fbgate');if(old)old.remove();let L=$('#fbland');if(!L){L=document.createElement('div');L.id='fbland';L.style.cssText='position:fixed;inset:0;z-index:99998;overflow:auto;background:var(--bg,#0b1426)';document.body.appendChild(L)}
+ const cards=Object.entries(ENT_ROLES).map(([k,R])=>'<button class="card ent-card" style="--rc:'+R.c+'" data-fbrole="'+k+'"><span class="ent-ico">'+ic(R.ic)+'</span><b>'+R.n+'</b><span class="sm mut">'+R.d+'</span><span class="chip">'+R.tag+'</span><span class="ent-go">Continuar '+ic('right')+'</span></button>').join('');
+ L.innerHTML='<div class="main"><div class="ent col ent-page-in" style="gap:20px">'+entBrand()+'<div class="tc"><h1 style="font-size:1.7rem">Como você quer entrar?</h1><p class="mut" style="margin:6px 0 0">Escolha o seu perfil. Em seguida você entra com o seu nome de usuário e senha. Professor exige cadastro por solicitação aprovada pelo administrador; administrador é definido pelo proprietário no Console do Firebase.</p></div><div class="ent-grid">'+cards+'</div></div></div>';
+ L.onclick=e=>{const b=e.target.closest('[data-fbrole]');if(!b)return;const k=b.dataset.fbrole;X._role=k;X._tab='in';try{sessionStorage.setItem('ss_entry',k);sessionStorage.removeItem('ss_entry_auto')}catch(x){}L.remove();gateLogin()}};
+/* ---- porta do painel de administrador: a senha pessoal precisa ter sido digitada nesta sessão do navegador ---- */
+X.admOk=function(){try{return sessionStorage.getItem('ss_admok')==='1'}catch(e){return true}};
+X.admConfirm=async function(pw){if(!pw)throw{local:1,message:'Digite a sua senha.'};
+ try{const cred=firebase.auth.EmailAuthProvider.credential(toEmail(X.username),pw);await X.user.reauthenticateWithCredential(cred)}catch(e){throw{local:1,message:(e&&e.code==='auth/too-many-requests')?'Muitas tentativas. Aguarde um pouco.':'Senha incorreta.'}}
+ try{sessionStorage.setItem('ss_admok','1')}catch(e){}};
+X.admGate=function(){return entPage('admin','<div class="card col"><h2>Confirme a sua senha</h2><div class="notice y">'+ic('lock')+'<div>Para abrir o painel de administrador, digite novamente a <b>sua senha pessoal</b> (a mesma do login). Isso protege o painel caso o aparelho fique desbloqueado.</div></div><label class="f">Senha<input type="password" id="fb-ag-pw" autocomplete="current-password"></label><button class="btn" data-act="fb-ag-ok">Abrir painel</button><button class="btn sec" data-act="ent-out">Voltar</button></div>')};
 })();
 
 </script>
@@ -2033,7 +2049,7 @@ function rebuild(){const R=S.raw;S.cfg=dmerge(clone(DEF_CFG),clone(R.cfg.main||{
  S.bank=Object.entries(R.cbank||{}).filter(([k,v])=>v&&!v.deleted).map(([k,v])=>Object.assign({id:k},v));
  S.acts.forEach(a=>{a.questions=(a.questions||[]);a.questions.forEach(q=>{q._act=a.id;q._mod=a.mod})});
  if(S.loadedSet&&S.loadedSet.priv){const k=meS();
-  if(!S.privLoaded||S.privKey!==k||(k&&!S.priv&&R.priv[k]))syncPriv();
+  if(!S.privLoaded||S.privKey!==k||(k&&!S.priv&&R.priv[k]&&!(S.delAt&&Date.now()-S.delAt<10000)))syncPriv();
   else if(k){const mine=R.priv[k];if(!mine&&S.priv&&S.priv.created&&S.flushed&&now()-S.flushed>3500&&!S.dirty){S.priv=null;S.removedNote=true}}}}
 /* conta de aluno em uso: na página do aluno é a conta escolhida no login; no painel do professor ("ver como aluno") é a conta principal do login */
 function meS(){if(!S.uid)return null;if(S.entry==='student')return S.auth&&S.auth.s&&S.meS?S.meS:null;return S.uid}
@@ -2159,6 +2175,7 @@ function shell(){
  if(!S.entry)return dv+landing();
  if(S.entry!=='student'){
   if(S.entry==='admin'&&!S.isOwner)return dv+noPerm('admin');
+  if(S.entry==='admin'&&window.FBX&&FBX.ok&&!S.local&&!FBX.admOk())return dv+FBX.admGate();
   if(!S.canEdit)return dv+noPerm('teacher');
   if(S.mode==='admin'){
    if(S.entry==='teacher'&&!(S.auth.t&&S.raw.teachers[S.meT]))return dv+teacherAccess();
@@ -3186,7 +3203,7 @@ ACT['me-save']=()=>{const nick=$('#me-nick').value.trim(),full=$('#me-full').val
  S.priv.nick=nick;S.priv.full=full;persist();toast('Dados salvos.','ok');render()};
 ACT['del-me']=()=>openModal('<h3 style="color:var(--red)">Excluir minha conta?</h3><p class="mut">Seu perfil e todo o seu progresso serão apagados definitivamente. Para confirmar, digite <b>EXCLUIR</b>.</p><input type="text" id="del-in" autocomplete="off" placeholder="EXCLUIR"><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn sec" data-act="mclose">Cancelar</button><button class="btn danger" data-act="del-me2">Excluir para sempre</button></div>');
 ACT['del-me2']=async()=>{if(($('#del-in').value||'').trim().toUpperCase()!=='EXCLUIR'){toast('Digite EXCLUIR para confirmar.','err');return}
- const u=S.privKey;clearTimeout(saveT);S.priv=null;S.dirty=false;S.flushed=0;
+ const u=S.privKey;S.delAt=Date.now();clearTimeout(saveT);S.priv=null;S.dirty=false;S.flushed=0;
  try{await DB.w('public/'+u,()=>DB.del('public/'+u));await DB.w('priv/'+u,()=>DB.del('priv/'+u));closeModal();S.ob=null;S.view='home';S.removedNote=false;render();toast('Sua conta foi excluída.','ok')}
  catch(e){closeModal();toast('Não foi possível excluir agora ('+(e.code||e.message)+').','err',5000)}};
 
@@ -4398,7 +4415,7 @@ ACT['ent-go']=t=>{const r=t.dataset.r;try{sessionStorage.removeItem('ss_entry_au
  S.mode=(r==='student'||!S.canEdit)?'student':'admin';tryLS.set('ss_mode',S.mode);if(S.loadedSet&&S.loadedSet.priv)syncPriv();render();window.scrollTo(0,0)};
 ACT['ent-tab']=t=>{S.entTab=t.dataset.k;S.tkeyOk=false;S.akeyOk=false;S.legacy=null;render()};
 /* Sair: guarda o progresso, apaga os dados temporários da sessão e volta à tela inicial. Nada é excluído. */
-ACT['ent-out']=async()=>{clearTimeout(saveT);if(S.mr){const c=S.mr.code;clearInterval(S.mrIv);S.mrIv=null;S.mr=null;S.mrv=null;try{sessionStorage.removeItem('ss_mr')}catch(x){}if(c){try{await DB.del('mr_p/'+S.uid)}catch(x){}}}if(S.priv&&S.dirty)await flush();entClearOk();entSetEntry(null);S.priv=null;S.privKey=null;S.dirty=false;S.ob=null;S.entTab=null;S.tkeyOk=false;S.akeyOk=false;S.legacy=null;S.tnick='';S.run=null;S.game=null;S.sim=null;S.lock=false;S.view='home';S.aview='ov';S.mode='student';tryLS.set('ss_mode','student');render();window.scrollTo(0,0)};
+ACT['ent-out']=async()=>{try{sessionStorage.removeItem('ss_admok')}catch(x){}clearTimeout(saveT);if(S.mr){const c=S.mr.code;clearInterval(S.mrIv);S.mrIv=null;S.mr=null;S.mrv=null;try{sessionStorage.removeItem('ss_mr')}catch(x){}if(c){try{await DB.del('mr_p/'+S.uid)}catch(x){}}}if(S.priv&&S.dirty)await flush();entClearOk();entSetEntry(null);S.priv=null;S.privKey=null;S.dirty=false;S.ob=null;S.entTab=null;S.tkeyOk=false;S.akeyOk=false;S.legacy=null;S.tnick='';S.run=null;S.game=null;S.sim=null;S.lock=false;S.view='home';S.aview='ov';S.mode='student';tryLS.set('ss_mode','student');render();window.scrollTo(0,0)};
 /* o seletor de usuários do modo local é uma ferramenta de simulação: já entra autenticado, sem passar pelas senhas */
 {const _lu=ACT.luser;ACT.luser=t=>{const u=t.dataset.u,r=u.startsWith('prof')?'teacher':u==='adm'?'admin':'student';tryLS.set('ss_mode',r==='student'?'student':'admin');try{sessionStorage.setItem('ss_entry',r)}catch(e){}const o=entLoad();o[OKK[r]]=u;try{sessionStorage.setItem('ss_ok',JSON.stringify(o))}catch(e){}S.ob=null;S.priv=null;S.privKey=null;_lu(t)}}
 
@@ -4413,6 +4430,7 @@ function adminAccess(){return fbOn()?fbEnsure('admin'):adminAccess0()}
 function onboarding(){if(fbOn()){const g=FBX.onboardGate();if(g)return g;return onboarding0().replace(/<\/div><\/div>$/,FBX.recoveryLink()+'</div></div>')}return onboarding0()}
 ACT['fb-out']=async()=>{try{if(S.priv&&S.dirty)await flush()}catch(e){}if(S.mr){try{await DB.del('mr_p/'+S.uid)}catch(e){}}try{sessionStorage.clear()}catch(e){}S.entry=null;await FBX.signOut();location.reload()};
 ACT['fb-diag']=()=>openModal(FBX.diagModal());
+ACT['fb-ag-ok']=async()=>{try{await FBX.admConfirm(($('#fb-ag-pw')||{}).value||'');render()}catch(e){toast(e&&e.message||'Não foi possível confirmar.','err')}};
 ACT['fb-reload']=()=>location.reload();
 ACT['fb-sol-send']=guard(async()=>{try{await FBX.sendSol(val('sol-nick'),val('sol-msg'));toast('Solicitação enviada.','ok')}catch(e){fbErr(e)}});
 ACT['fb-rec-open']=()=>{S.fbRecOpen=true;render()};ACT['fb-rec-close']=()=>{S.fbRecOpen=false;render()};
