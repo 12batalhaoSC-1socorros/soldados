@@ -408,19 +408,26 @@ function gateConfig(){gate(head+'<div class="wn"><b>Falta configurar o Firebase.
  $('#fb-local').onclick=()=>{X.mode='local';ungate();window.__fbResolve({local:true})}}
 
 let lockUntil=0,fails=0;
+function css(){if(!$('#fbcss')){const st=document.createElement('style');st.id='fbcss';st.textContent=GCSS;document.head.appendChild(st)}}
+function ov(html){css();const o=$('#fbgate');if(o)o.remove();let L=$('#fbland');if(!L){L=document.createElement('div');L.id='fbland';L.style.cssText='position:fixed;inset:0;z-index:99998;overflow:auto;background:var(--bg,#0b1426)';document.body.appendChild(L)}L.innerHTML=html;return L}
 function gateLogin(msg,kind,tab){if(!X._role){X.showLanding();return}
  const role=X._role;tab=role==='admin'?'in':(tab||X._tab||'in');X._tab=tab;
  const up=tab==='up';
- const g=gate(head+'<div class="m">Perfil: <b>'+({student:'Aluno',teacher:'Professor',admin:'Administrador'}[role])+'</b></div><p class="m">Entre com seu <b>nome de usuário</b> e senha.</p>'+(role==='admin'?'<div class="wn">A conta de administrador é a do proprietário, definida no Console do Firebase. Entre com o seu usuário e a sua senha pessoal.</div>':'<div class="tabs"><button class="'+(!up?'on':'s')+'" id="fb-t-in">Entrar</button><button class="'+(up?'on':'s')+'" id="fb-t-up">Criar conta</button></div>')+(msg?'<div class="'+(kind||'er')+'">'+msg+'</div>':'')+
- '<label>Nome de usuário<input id="fb-us" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="ex.: joao.silva"></label>'+
- (up?'<div class="m" id="fb-prev"></div>':'')+
- '<label>Senha (mín. 6 caracteres)<input id="fb-pw" type="password" autocomplete="'+(up?'new-password':'current-password')+'"></label>'+
- (up?'<label>Repita a senha<input id="fb-pw2" type="password" autocomplete="new-password"></label>'+(role==='teacher'?'<div class="wn">Depois de criar a conta, você envia o <b>pedido de cadastro de professor</b>. O administrador aprova ou rejeita. Use uma conta separada da de aluno.</div>':'')+'<p class="m">Alunos: não é preciso e-mail. O nome de usuário é só para entrar; o <b>apelido</b> público do ranking você escolhe depois. <b>Guarde sua senha:</b> não há recuperação automática (veja “Perdi minha senha” depois de criar uma nova conta).</p>':'')+
- '<button id="fb-go">'+(up?'Criar conta':'Entrar')+'</button>'+
- '<button class="s" id="fb-back">← Trocar de perfil</button><details><summary class="m">Diagnóstico</summary>'+X.diagHtml()+'</details>');
+ const tabs=role==='admin'?'':'<div class="atabs ent-tabs" role="tablist">'+[['in','Entrar'],['up',role==='teacher'?'Novo cadastro':'Criar nova conta']].map(([k,n])=>'<button role="tab" aria-selected="'+(tab===k)+'" class="'+(tab===k?'on':'')+'" id="fb-t-'+k+'" data-fbtab="'+k+'">'+n+'</button>').join('')+'</div>';
+ const note=msg?'<div class="notice '+((kind||'er')==='er'?'r':'g')+'">'+ic((kind||'er')==='er'?'alert':'check')+'<div>'+msg+'</div></div>':'';
+ let b=note;
+ if(role==='admin')b+='<div class="notice y">'+ic('info')+'<div>A conta de administrador é a do proprietário, definida no Console do Firebase. Entre com o seu usuário e a sua senha pessoal.</div></div>';
+ b+=fld('Nome de usuário','fb-us','',{ph:'ex.: joao.silva'})+(up?'<div class="xs mut" id="fb-prev"></div>':'')+fld(up?'Senha pessoal (mín. 6 caracteres)':'Senha','fb-pw','',{type:'password'})+(up?fld('Confirmar senha','fb-pw2','',{type:'password'}):'')+
+  '<button class="btn" id="fb-go">'+(up?'Criar conta':'Entrar')+' '+ic('right')+'</button>';
+ if(up)b+=role==='teacher'?'<div class="notice y">'+ic('info')+'<div>Depois de criar a conta, você envia o <b>pedido de cadastro de professor</b>. O administrador aprova ou rejeita. Use uma conta separada da de aluno.</div></div>':'<p class="xs mut" style="margin:0">Sem senha-chave, sem convite e sem aprovação. Depois você escolhe seu personagem e o apelido público. <b>Guarde sua senha:</b> não há recuperação automática.</p>';
+ const g=ov(entPage(role,tabs+'<div class="card col">'+b+'</div><details class="xs mut"><summary>Diagnóstico</summary>'+X.diagHtml()+'</details>'));
+ const bk=g.querySelector('[data-act="ent-out"]');if(bk){bk.removeAttribute('data-act');bk.id='fb-back'}
  const us=()=>normUser($('#fb-us').value),pw=()=>$('#fb-pw').value||'';
- if($('#fb-t-in')){$('#fb-t-in').onclick=()=>gateLogin('','',"in");$('#fb-t-up').onclick=()=>gateLogin('','',"up")}
+ const set=(id,o)=>{const e=$(id);if(e)Object.keys(o).forEach(k=>e.setAttribute(k,o[k]))};
+ set('#fb-us',{autocomplete:'username',autocapitalize:'none',autocorrect:'off',spellcheck:'false'});set('#fb-pw',{autocomplete:up?'new-password':'current-password'});set('#fb-pw2',{autocomplete:'new-password'});
+ g.querySelectorAll('[data-fbtab]').forEach(t=>t.onclick=()=>gateLogin('','',t.dataset.fbtab));
  $('#fb-back').onclick=()=>{X._role=null;X.showLanding()};
+ g.querySelectorAll('input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#fb-go').click()}});
  if(up)$('#fb-us').oninput=()=>{const u=us();$('#fb-prev').textContent=u?('Seu nome de usuário será: '+u+(userOk(u)?'':'  (use 3 a 24 letras, números, ponto, hífen ou _)')):''};
  const busy=f=>async()=>{const bs=g.querySelectorAll('button');bs.forEach(b=>b.disabled=true);try{await f()}catch(e){if(!(e&&e.local))fails++;X.err=ptErr(e);gateLogin(esc(e&&e.local?e.message:ptErr(e)),'er',tab)}};
  $('#fb-go').onclick=busy(async()=>{
@@ -549,7 +556,7 @@ X.adminPanel=function(){const D=X.data;const sol=Object.entries(D.sol||{}),rec=O
  return h};
 X._test={makeReal:makeReal,fs:()=>fs,auth:()=>auth};
 /* ---- tela inicial: escolha do perfil ANTES do login (igual à do app) ---- */
-X.showLanding=function(){const old=$('#fbgate');if(old)old.remove();let L=$('#fbland');if(!L){L=document.createElement('div');L.id='fbland';L.style.cssText='position:fixed;inset:0;z-index:99998;overflow:auto;background:var(--bg,#0b1426)';document.body.appendChild(L)}
+X.showLanding=function(){css();const old=$('#fbgate');if(old)old.remove();let L=$('#fbland');if(!L){L=document.createElement('div');L.id='fbland';L.style.cssText='position:fixed;inset:0;z-index:99998;overflow:auto;background:var(--bg,#0b1426)';document.body.appendChild(L)}
  const cards=Object.entries(ENT_ROLES).map(([k,R])=>'<button class="card ent-card" style="--rc:'+R.c+'" data-fbrole="'+k+'"><span class="ent-ico">'+ic(R.ic)+'</span><b>'+R.n+'</b><span class="sm mut">'+R.d+'</span><span class="chip">'+R.tag+'</span><span class="ent-go">Continuar '+ic('right')+'</span></button>').join('');
  L.innerHTML='<div class="main"><div class="ent col ent-page-in" style="gap:20px">'+entBrand()+'<div class="tc"><h1 style="font-size:1.7rem">Como você quer entrar?</h1><p class="mut" style="margin:6px 0 0">Escolha o seu perfil. Em seguida você entra com o seu nome de usuário e senha. Professor exige cadastro por solicitação aprovada pelo administrador; administrador é definido pelo proprietário no Console do Firebase.</p></div><div class="ent-grid">'+cards+'</div></div></div>';
  L.onclick=e=>{const b=e.target.closest('[data-fbrole]');if(!b)return;const k=b.dataset.fbrole;X._role=k;X._tab='in';try{sessionStorage.setItem('ss_entry',k);sessionStorage.removeItem('ss_entry_auto')}catch(x){}L.remove();gateLogin()}};
