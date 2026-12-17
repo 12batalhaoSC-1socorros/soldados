@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Soldados Socorristas SC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout: sidebar (desktop) ou barra inferior (celular) + conteúdo em cartões arredondados */
 :root{
@@ -313,6 +313,81 @@ details>summary{cursor:pointer;font-weight:700}
 .mre-tile b{font-size:1.05rem;overflow-wrap:anywhere}.mre-tile span{font-size:.78rem;color:var(--mut)}
 .mre-p{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
 @media(max-width:560px){.mre-r{grid-template-columns:1fr auto}.mre-l{grid-column:1/-1}.mre-t{grid-column:1}}
+
+/* ===== TEMA "QUARTEL ALEGRE" (v3) — só visual; nenhuma função muda ===== */
+:root{
+ --bg:#F4EBD0;--bg2:#E9DFBF;--card:#FFFBEF;--ink:#1E2B1F;--mut:#5A6650;--line:#D8CDA8;
+ --navy:#1E2B1F;--navy2:#35493A;--blue:#2563C9;--teal:#357D32;--teal-s:#DDEBD2;--green:#357D32;--green-s:#DDEBD2;
+ --orange:#D9741A;--orange-s:#FBE6CF;--yellow:#FFC83D;--yellow-s:#FFF0BF;--purple:#2563C9;--purple-s:#DCE6F8;--red:#D32F2F;--red-s:#FBDADA;
+ --on-navy:#F4EBD0;--shadow:0 4px 0 rgba(30,43,31,.14);--r:20px;
+ --btn:#357D32;--btn-d:#1F4D1D;--gold:#FFC83D;--gold-d:#B8861A;--cruz:#D32F2F;--cruz-d:#8F1D1D;--ceu:#2563C9;--ceu-d:#173F83;
+ --camo:#2B3F2C;
+ --f-d:'Nunito','Trebuchet MS',system-ui,sans-serif;--f-b:'Nunito','Segoe UI',system-ui,sans-serif;--f-s:'Black Ops One','Impact','Arial Black',sans-serif;
+}
+:root:not([data-theme="light"]),:root[data-theme="dark"]{
+ --bg:#1E2B1F;--bg2:#2A3B2B;--card:#35493A;--ink:#F4EBD0;--mut:#B9C4A7;--line:#4A5E4B;
+ --navy:#141E15;--navy2:#243528;--teal:#6FCB69;--teal-s:#26422A;--green:#6FCB69;--green-s:#26422A;
+ --orange:#FF9F43;--orange-s:#4A3017;--yellow-s:#4A3C12;--purple:#6EA0F5;--purple-s:#1C2F57;--red:#FF6B6B;--red-s:#4A1C25;
+ --on-navy:#F4EBD0;--shadow:0 4px 0 rgba(0,0,0,.28);color-scheme:dark
+}
+body{font-weight:600}
+h1,h2{font-family:var(--f-s);font-weight:400;letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
+h1{font-size:1.5rem}h2{font-size:1.15rem}
+h3,h4{font-family:var(--f-d);font-weight:800;letter-spacing:0}
+a{color:var(--gold)}
+:root[data-theme="light"] a{color:var(--ceu)}
+.brand{font-family:var(--f-s);font-weight:400;letter-spacing:.05em;text-transform:uppercase}
+.brand .logo{background:var(--gold);color:#1E2B1F;border-radius:14px;box-shadow:0 3px 0 var(--gold-d)}
+.brand small{font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+/* faixa de alerta (hazard) no topo do app */
+body:before{content:"";display:block;height:8px;background:repeating-linear-gradient(135deg,#FFC83D 0 14px,#1E2B1F 14px 28px)}
+/* cartões */
+.card{border:0;border-radius:var(--r);box-shadow:var(--shadow)}
+:root[data-theme="light"] .card{border:2px solid var(--line)}
+/* botões 3D */
+.btn{background:var(--btn);color:#fff;border-radius:16px;font-weight:800;box-shadow:0 4px 0 var(--btn-d);transition:transform .08s,box-shadow .08s,filter .12s;margin-bottom:4px}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn-d)}
+.btn.sec{background:var(--bg2);color:var(--ink);border:0;box-shadow:0 4px 0 rgba(0,0,0,.28)}
+:root[data-theme="light"] .btn.sec{border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.nav{background:#4A5E4B;color:#F4EBD0;box-shadow:0 4px 0 #2A3B2B}
+.btn.org{background:var(--gold);color:#1E2B1F;box-shadow:0 4px 0 var(--gold-d)}
+.btn.pur{background:var(--ceu);color:#fff;box-shadow:0 4px 0 var(--ceu-d)}
+.btn.danger{background:var(--cruz);color:#fff;box-shadow:0 4px 0 var(--cruz-d)}
+.btn.ghost{background:transparent;color:var(--gold);box-shadow:none;margin:0}
+:root[data-theme="light"] .btn.ghost{color:var(--ceu)}
+.btn.ghost:active{transform:none}
+.btn.sm{border-radius:12px;box-shadow:0 3px 0 var(--btn-d)}
+.btn.sm.sec{box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.btn[disabled]{box-shadow:none}
+/* navegação */
+.nav-b{background:#141E15;border-top:3px solid var(--line)}
+:root[data-theme="light"] .nav-b{background:#1E2B1F;border-top-color:#35493A}
+.nav-b button{color:#B9C4A7;font-weight:800}
+.nav-b button.on{color:var(--gold);background:rgba(255,200,61,.12)}
+.side{background:#141E15!important}
+.side button.on{background:var(--gold)!important;color:#1E2B1F!important}
+.atabs button{border:0;background:var(--card);color:var(--mut);font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.atabs button.on{background:var(--gold);color:#1E2B1F;border:0}
+.more{background:rgba(10,16,11,.6)}
+/* barras e fichas */
+.bar{height:14px;background:rgba(0,0,0,.28)}
+:root[data-theme="light"] .bar{background:var(--bg2)}
+.bar i{background:linear-gradient(90deg,#FFC83D,#FFE08A)}
+.bar.p i{background:linear-gradient(90deg,#2563C9,#6EA0F5)}
+.bar.o i{background:linear-gradient(90deg,#D32F2F,#FF9F43)}
+.chip{font-weight:800}
+.chip.y{background:var(--yellow-s);color:var(--gold)}
+:root[data-theme="light"] .chip.y{color:#8A5F00}
+/* destaque principal do aluno (hero) */
+.hero{background:linear-gradient(135deg,#357D32 0%,#2B6A2A 100%);color:#F4EBD0;border-radius:24px;box-shadow:0 6px 0 #1F4D1D;margin-bottom:6px}
+.hero .mut{color:#DCEBD2}
+.hero:after{background:radial-gradient(#FFC83D,transparent 70%);opacity:.22}
+.hero .bar{background:rgba(0,0,0,.28)}
+.hero h1{font-size:1.25rem}
+input,select,textarea{border-radius:14px}
+:focus-visible{outline:3px solid var(--gold)}
+::selection{background:var(--gold);color:#1E2B1F}
 </style>
 <div id="root"></div><div id="toasts" class="toasts" aria-live="polite"></div><div id="modal"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
