@@ -416,16 +416,97 @@ input,select,textarea{border-radius:14px}
 .mtx{display:block;position:relative}
 .mtx .g{visibility:hidden}
 .mtx .ty{position:absolute;left:0;top:0;right:0}
-.mtx .ty:after{content:"";display:inline-block;width:2px;height:1em;background:#357D32;margin-left:2px;vertical-align:-2px;animation:mblink .8s steps(1) infinite}
-@keyframes mblink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.mtx .ty:after{animation:none}}
 /* medalha de conquistas + ofensiva no topo do herói */
 .hero .medalbtn{position:absolute!important;top:12px;right:12px;z-index:2;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:7px 11px;background:rgba(0,0,0,.28);color:var(--gold);font-weight:900}
 .hero .medalbtn .ic{width:20px;height:20px}
-.medalbtn .dot{position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--cruz);border:2px solid #2B6A2A;animation:mpulse 1.4s ease-out infinite}
+.medalbtn .dot{position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--cruz);border:2px solid var(--card);animation:mpulse 1.4s ease-out infinite}
 @keyframes mpulse{0%{box-shadow:0 0 0 0 rgba(211,47,47,.6)}100%{box-shadow:0 0 0 9px rgba(211,47,47,0)}}
 @media (prefers-reduced-motion:reduce){.medalbtn .dot{animation:none}}
 .toast.ach{background:linear-gradient(135deg,#FFC83D,#FFE08A)!important;color:#1E2B1F!important;box-shadow:0 6px 0 #B8861A,0 12px 30px rgba(0,0,0,.4)}
+
+/* ===== etapa 2b: organização igual à prévia ===== */
+.brand{font-size:.9rem;line-height:1.15}
+.brand small{font-size:.62rem}
+.topbar .chip,.topbar .pill{white-space:nowrap}
+/* herói compacto (patente) */
+.hero{flex-direction:row!important;text-align:left!important;gap:14px;padding:14px}
+.hero .av{width:78px!important}
+.hero .row{justify-content:flex-start!important}
+.hero h1{font-size:1.2rem}
+.hero .grow{min-width:0}
+/* blocos "para onde vamos" */
+.tilehd{font-family:var(--f-s);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-size:.95rem;margin:2px 0 -6px}
+:root[data-theme="light"] .tilehd{color:#8A5F00}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:0;border-radius:18px;padding:14px;color:#fff;margin-bottom:5px;transition:transform .08s,box-shadow .08s}
+.tile .ic{width:30px;height:30px}
+.tile b{font-size:1.05rem;font-weight:900}
+.tile span{font-size:.78rem;font-weight:700;opacity:.92;line-height:1.25}
+.tile:active{transform:translateY(3px)}
+.tile.tg{background:#357D32;box-shadow:0 5px 0 #1F4D1D}
+.tile.tb{background:#2563C9;box-shadow:0 5px 0 #173F83}
+.tile.ty{background:#FFC83D;color:#1E2B1F;box-shadow:0 5px 0 #B8861A}
+.tile.tc{background:#35493A;box-shadow:0 5px 0 #243528}
+:root[data-theme="light"] .tile.tc{background:#1E2B1F;color:#F4EBD0;box-shadow:0 5px 0 #0f160f}
+.tile.tc .ic{color:var(--gold)}
+.tile:active{box-shadow:0 1px 0 rgba(0,0,0,.3)!important}
+/* estatísticas compactas */
+.grid.mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini .card.stat{padding:10px 12px;gap:8px}
+.mini .stat .ico{width:34px!important;height:34px!important;border-radius:11px!important}
+.mini .stat b{font-size:1.05rem}
+.mini .stat .xs{line-height:1.2}
+@media (min-width:700px){.grid.mini{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ===== início do aluno (igual à prévia) ===== */
+.topbar .chip{white-space:nowrap}
+.sect{font-family:var(--f-s);font-size:.95rem;letter-spacing:.06em;color:var(--gold);display:flex;align-items:center;gap:8px;margin:6px 0 -4px}
+.sect:before{content:"";width:10px;height:10px;background:var(--gold);display:inline-block}
+:root[data-theme="light"] .sect{color:#8A5F00}:root[data-theme="light"] .sect:before{background:#8A5F00}
+.phead{display:flex;align-items:center;gap:12px}
+.phead .pav{position:relative;width:56px;height:72px;flex:none}
+.phead .pav .avsvg{width:100%;height:100%;border-radius:50%/50%;border:3px solid var(--gold);background:var(--card)}
+.phead .pav .lvbadge{position:absolute;right:-8px;bottom:-4px;width:28px}
+.phead .pin{flex:1;min-width:0;display:flex;flex-direction:column}
+.psal{font-size:.74rem;font-weight:800;letter-spacing:.1em;color:var(--mut)}
+.phead h1{font-size:1.4rem;line-height:1.1;overflow-wrap:anywhere}
+.phead .ppts{font-size:.9rem;padding:7px 12px}
+.rcard{background:var(--card);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.rtop{display:flex;align-items:center;gap:12px}
+.rico{width:52px;height:52px;border-radius:16px;background:var(--bg);display:grid;place-items:center;color:var(--gold);flex:none}
+:root[data-theme="light"] .rico{color:#8A5F00}
+.rico .ic{width:30px;height:30px;stroke-width:2.5}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rl{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--mut)}
+.rn{font-family:var(--f-s);font-weight:400;font-size:1.05rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
+.rchips{display:flex;gap:6px;flex:none}
+.fchip{display:flex;align-items:center;gap:4px;border-radius:999px;padding:7px 10px;background:var(--bg);color:#FF9F43;font-weight:900}
+.rcard .medalbtn{position:relative;display:flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:7px 11px;background:var(--bg);color:var(--gold);font-weight:900}
+:root[data-theme="light"] .rcard .medalbtn{color:#8A5F00}
+.rcard .medalbtn .ic,.fchip .ic{width:19px;height:19px}
+.rfoot{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:800;color:var(--mut)}
+.gtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gtile{border:0;border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;color:#fff;cursor:pointer;margin-bottom:5px;transition:transform .08s,box-shadow .08s}
+.gtile .ic{width:32px;height:32px;stroke-width:2.2}
+.gtile b{font-size:1.05rem;font-weight:900}
+.gtile span{font-size:.8rem;font-weight:700;opacity:.92}
+.gtile:active{transform:translateY(3px)}
+.t-g{background:#357D32;box-shadow:0 5px 0 #1F4D1D}.t-g:active{box-shadow:0 2px 0 #1F4D1D}
+.t-b{background:#2563C9;box-shadow:0 5px 0 #173F83}.t-b:active{box-shadow:0 2px 0 #173F83}
+.t-y{background:#FFC83D;color:#1E2B1F;box-shadow:0 5px 0 #B8861A}.t-y:active{box-shadow:0 2px 0 #B8861A}
+.t-d{background:#4A5E4B;color:#F4EBD0;box-shadow:0 5px 0 #243528}.t-d:active{box-shadow:0 2px 0 #243528}
+/* painel do comandante agrupado */
+.hubg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hubb{display:flex;align-items:center;gap:10px;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:12px;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28);margin-bottom:4px;transition:transform .08s,box-shadow .08s}
+:root[data-theme="light"] .hubb{border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.hubb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.hubb b{font-size:.92rem;font-weight:800;line-height:1.15;min-width:0}
+.hi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff}
+.hi .ic{width:20px;height:20px;stroke-width:2.2}
+.h-g{background:#357D32}.h-b{background:#2563C9}.h-r{background:#D32F2F}.h-y{background:#FFC83D;color:#1E2B1F}.h-n{background:#4A5E4B;color:#F4EBD0}
+.admback{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.admsec{font-family:var(--f-s);letter-spacing:.05em;text-transform:uppercase;color:var(--gold);font-size:.95rem}
+@media (min-width:900px){.admback{display:none}.hubg{grid-template-columns:repeat(4,minmax(0,1fr))}.gtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <div id="root"></div><div id="toasts" class="toasts" aria-live="polite"></div><div id="modal"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -3086,7 +3167,7 @@ function simFind(id){return id==='__test'&&S.testSim?S.testSim:S.sims.find(x=>x.
 
 /* ===================== ÁREA DO ESTUDANTE ===================== */
 const NAV=[['home','Início','home'],['mods','Módulos','book'],['acts','Atividades','clip'],['games','Minigames','game'],['sims','Simulações','compass'],['ach','Conquistas','medal'],['rank','Ranking','trophy'],['me','Meu perfil','user']];
-const NAVB=['home','mods','games','sims'];
+const NAVB=['home','mods','games','rank'];
 const PRESETS=[{skin:1,hair:'short',hairColor:'brown',outfit:'navy',acc:'none',bg:0},{skin:3,hair:'curly',hairColor:'black',outfit:'teal',acc:'none',bg:1},{skin:0,hair:'long',hairColor:'blond',outfit:'orange',acc:'none',bg:2},{skin:4,hair:'afro',hairColor:'black',outfit:'purple',acc:'none',bg:3},{skin:2,hair:'pony',hairColor:'auburn',outfit:'green',acc:'none',bg:4},{skin:5,hair:'buzz',hairColor:'black',outfit:'navy',acc:'cap',bg:5}];
 const sumKeys=(o,f)=>Object.entries(o||{}).reduce((a,[k,v])=>f(k)?a+(+v||0):a,0);
 function ptsIn(p,per,off){const t=Date.now();const D=n=>dk(t-n*864e5);if(per==='all')return sum(p.pts)+sum(p.adj);
@@ -3148,7 +3229,8 @@ function vHome(){const p=S.priv,T=myTotal(),L=lvlOf(T),cr=criteria(p);
  const _ms=mascStudent(cur,st.streak),_na=Object.keys(p.ach).length,_seen=+(tryLS.get('ach_seen')||0);
  return reviewNote()+mascotHtml(_ms.k,_ms.t,_ms.m)+
  '<div class="hero"><button class="medalbtn" data-act="go" data-v="ach" aria-label="Conquistas">'+ic('medal')+'<b>'+_na+'</b>'+(_na>_seen?'<i class="dot"></i>':'')+'</button><div class="hdeco"><i></i><i></i><i></i></div><div class="av">'+avatarSvg(p.av)+'<span class="lvbadge">'+levelBadge(L.L)+'</span></div><div class="grow col" style="gap:8px"><div><span class="mut sm">'+greet()+'</span><h1>'+esc(p.nick)+'</h1></div><div class="row"><span class="chip y">Nível '+L.L+' · '+L.name+'</span><span class="chip p">'+ic('star')+' '+T+' pontos</span>'+(st.streak?'<span class="chip o" title="'+st.streak+' dia(s) seguidos" aria-label="Ofensiva: '+st.streak+' dia(s) seguidos">'+ic('flame')+' '+st.streak+'</span>':'')+'</div><div><div class="bar"><i style="width:'+Math.round(L.pr*100)+'%"></i></div><div class="xs mut" style="margin-top:4px">'+(L.max?'Nível máximo alcançado!':'Faltam '+(L.nxt-T)+' pontos para o nível '+(L.L+1))+'</div></div></div></div>'+
- '<div class="grid g4">'+
+ '<div class="tilehd">PARA ONDE VAMOS?</div><div class="tiles"><button class="tile tg" data-act="go" data-v="mods">'+ic('book')+'<b>Módulos</b><span>Aprenda passo a passo</span></button><button class="tile tb" data-act="go" data-v="games">'+ic('game')+'<b>Minigames</b><span>Quiz, resgate e mais</span></button><button class="tile ty" data-act="go" data-v="sims">'+ic('compass')+'<b>Simulações</b><span>Treine em campo</span></button><button class="tile tc" data-act="go" data-v="rank">'+ic('trophy')+'<b>Ranking</b><span>Veja a turma</span></button></div>'+
+ '<div class="grid g4 mini">'+
  '<div class="card stat">'+ico('t','book')+'<div><b>'+cr.done+'/'+cr.total+'</b><span class="xs mut">módulos concluídos</span></div></div>'+
  '<div class="card stat">'+ico('p','medal')+'<div><b>'+Object.keys(p.ach).length+'/'+S.ach.filter(a=>a.st!=='off').length+'</b><span class="xs mut">conquistas</span></div></div>'+
  '<div class="card stat">'+ico('o','compass')+'<div><b>'+st.sims+'/'+S.sims.filter(s=>s.st==='published').length+'</b><span class="xs mut">simulações</span></div></div>'+
@@ -3159,7 +3241,7 @@ function vHome(){const p=S.priv,T=myTotal(),L=lvlOf(T),cr=criteria(p);
  '<div class="card col"><h3>Atividades pendentes</h3>'+(pend.length?pend.map(a=>'<div class="row sb" style="flex-wrap:nowrap"><div class="grow"><div class="b sm">'+esc(a.title)+'</div><span class="chip '+(a.kind==='assessment'?'o':'t')+'">'+(a.kind==='assessment'?'Avaliação':'Fixação')+'</span></div><button class="btn sm sec" data-act="act-go" data-id="'+a.id+'">Fazer</button></div>').join(''):'<p class="mut sm">Nada pendente por aqui.</p>')+(essPend?'<div class="notice t">'+ic('clock')+'<div>'+essPend+' resposta(s) discursiva(s) aguardando correção.</div></div>':'')+'</div></div>'+
  '<div class="grid">'+
  '<div class="card col"><h3>Caminho de conclusão</h3>'+critBars(cr)+'<p class="xs mut">A aprovação digital não certifica competência prática. A avaliação presencial é feita por profissional qualificado.</p></div></div>'+
- '<div class="grid g3"><button class="card btn-card" data-act="go" data-v="games"><div class="stat">'+ico('y','game')+'<div><b style="font-size:1rem">Minigames</b><span class="xs mut">Treine e revise</span></div></div></button><button class="card btn-card" data-act="go" data-v="sims"><div class="stat">'+ico('o','compass')+'<div><b style="font-size:1rem">Simulações</b><span class="xs mut">Decida em cenas reais</span></div></div></button><button class="card btn-card" data-act="go" data-v="rank"><div class="stat">'+ico('p','trophy')+'<div><b style="font-size:1rem">Ranking</b><span class="xs mut">Veja a turma</span></div></div></button></div>'}
+ ''}
 /* ===== MASCOTE "Sargento Socorro" (v3): usa as mesmas peças dos avatares do app ===== */
 const MASC_AV={skin:1,hair:'short',hairColor:'brown',outfit:'farda',head:'boina',expr:'happy',bg:'mascot'};
 const MASC={done:{},pick:Math.floor(Math.random()*1000)};
@@ -3186,6 +3268,37 @@ function mascStaff(ess,isA){return isA?{k:'adm',t:mascSal()+'! Paz do Senhor! Tu
 function mascAdm(ess){const m=mascStaff(ess,!!(S.isOwner||S.entry==='admin'));return mascotHtml(m.k,m.t)}
 const PATENTES=['Recruta','Soldado','Cabo','3º Sargento','2º Sargento','1º Sargento','Subtenente','Aspirante','2º Tenente','1º Tenente','Capitão','Major','Tenente-Coronel','Coronel','Veterano','Guardião','Mestre Socorrista','Socorrista de Elite','Herói do Resgate','Socorrista Premium'];
 function logoSvg(){return '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2.500l8 3.200v5.600c0 5.200-3.400 8.800-8 10.400-4.600-1.600-8-5.200-8-10.400V5.700z" fill="#1E2B1F"/><path d="M10.200 7h3.600v3.200H17v3.600h-3.200V17h-3.600v-3.800H7v-3h3.200z" fill="#D32F2F"/></svg>'}
+/* ===== INÍCIO DO ALUNO (v3): igual à prévia — cartão de patente, atalhos grandes, continuar de onde parou ===== */
+function vHome(){const p=S.priv,T=myTotal(),L=lvlOf(T),cr=criteria(p);
+ const pm=S.mods.filter(m=>m.st==='published'&&modAccess(m)==='open');const cur=pm.find(m=>!(p.mods[m.id]&&p.mods[m.id].done));
+ const st=statsOf(p);
+ const pend=S.acts.filter(a=>a.st==='published'&&pm.some(m=>m.id===a.mod)&&!(p.acts[a.id]&&p.acts[a.id].n>0)).slice(0,4);
+ const g=S.raw.grades[S.privKey]||{};const essPend=countEssayPend(p,g);
+ const mpct=cur?modPct(cur):0;
+ const _ms=mascStudent(cur,st.streak),_na=Object.keys(p.ach).length;let _seen=0;try{_seen=+(tryLS.get('ach_seen')||0)}catch(e){}
+ const nextN=L.max?'':lvlTitle(L.L+1);
+ const nsim=S.sims.filter(s=>s.st==='published').length;
+ const tile=(cls,view,icon,name,sub)=>'<button class="gtile '+cls+'" data-act="go" data-v="'+view+'">'+ic(icon)+'<b>'+name+'</b><span>'+sub+'</span></button>';
+ return reviewNote()+mascotHtml(_ms.k,_ms.t,_ms.m)+
+ '<div class="phead"><div class="pav">'+avatarSvg(p.av)+'<span class="lvbadge">'+levelBadge(L.L)+'</span></div><div class="pin"><span class="psal">'+greet().replace(',','')+', SOLDADO</span><h1>'+esc(p.nick)+'</h1></div><span class="chip p ppts">'+ic('star')+' '+T+'</span></div>'+
+ '<div class="rcard"><div class="rtop"><span class="rico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 8l7 5 7-5M5 14l7 5 7-5"/></svg></span><div class="rtx"><span class="rl">SUA PATENTE · NÍVEL '+L.L+'</span><b class="rn">'+esc(L.name)+'</b></div><div class="rchips">'+(st.streak?'<span class="fchip" title="'+st.streak+' dia(s) seguidos" aria-label="Ofensiva: '+st.streak+' dia(s) seguidos">'+ic('flame')+'<b>'+st.streak+'</b></span>':'')+'<button class="medalbtn" data-act="go" data-v="ach" aria-label="Conquistas">'+ic('medal')+'<b>'+_na+'</b>'+(_na>_seen?'<i class="dot"></i>':'')+'</button></div></div>'+
+ '<div class="bar"><i style="width:'+Math.round(L.pr*100)+'%"></i></div><div class="rfoot"><span>'+T+' pontos</span><span>'+(L.max?'Patente máxima alcançada!':'faltam '+(L.nxt-T)+' para '+esc(nextN))+'</span></div></div>'+
+ '<div class="sect">PARA ONDE VAMOS?</div>'+
+ '<div class="gtiles">'+tile('t-g','mods','book','Módulos',cr.done+'/'+cr.total+' concluídos')+tile('t-b','games','game','Minigames','Treine e revise')+tile('t-y','sims','compass','Simulações',st.sims+'/'+nsim+' feitas')+tile('t-d','rank','trophy','Ranking','Veja a turma')+'</div>'+
+ '<div class="sect">CONTINUE DE ONDE PAROU</div>'+
+ '<div class="grid g2"><div class="card col"><div class="row sb"><h3>Módulo atual</h3>'+(cur?'<span class="chip t">Módulo '+(cur.n||cur.ord)+'</span>':'')+'</div>'+
+ (cur?'<div class="row" style="flex-wrap:nowrap">'+modIco(cur)+'<div class="grow"><div class="b">'+esc(cur.title)+'</div><div class="xs mut">'+esc(cur.intro||'')+'</div></div></div><div class="bar"><i style="width:'+mpct+'%"></i></div><div class="row sb"><span class="xs mut">'+mpct+'% concluído</span><button class="btn" data-act="mod-open" data-id="'+cur.id+'">'+(mpct?'Continuar':'Começar')+' '+ic('right')+'</button></div>':
+ '<div class="empty">'+ic('check')+'<p>'+(pm.length?'Você concluiu todos os módulos liberados! Revise nos minigames.':'Nenhum módulo liberado ainda. Aguarde o professor.')+'</p></div>')+'</div>'+
+ '<div class="card col"><h3>Atividades pendentes</h3>'+(pend.length?pend.map(a=>'<div class="row sb" style="flex-wrap:nowrap"><div class="grow"><div class="b sm">'+esc(a.title)+'</div><span class="chip '+(a.kind==='assessment'?'o':'t')+'">'+(a.kind==='assessment'?'Avaliação':'Fixação')+'</span></div><button class="btn sm sec" data-act="act-go" data-id="'+a.id+'">Fazer</button></div>').join(''):'<p class="mut sm">Nada pendente por aqui.</p>')+(essPend?'<div class="notice t">'+ic('clock')+'<div>'+essPend+' resposta(s) discursiva(s) aguardando correção.</div></div>':'')+'</div></div>'+
+ '<div class="card col"><h3>Caminho de conclusão</h3>'+critBars(cr)+'<p class="xs mut">A aprovação digital não certifica competência prática. A avaliação presencial é feita por profissional qualificado.</p></div>'}
+/* ===== PAINEL DO COMANDANTE (v3): ferramentas agrupadas ===== */
+const ADM_GRP=[['TURMA','g',[['stu','Estudantes','users'],['pres','Avaliações presenciais','check'],['rep','Relatórios','chart'],['rank','Ranking','trophy']]],
+ ['CONTEÚDO','b',[['mods','Módulos','book'],['acts','Atividades','clip'],['sims','Simulações','compass'],['lib','Biblioteca visual','eye']]],
+ ['JOGOS','r',[['games','Minigames','game'],['quiz','Criador de Quiz','clip']]],
+ ['RECOMPENSAS','y',[['ach','Conquistas','medal'],['items','Criador de itens','star']]],
+ ['AJUSTES','n',[['set','Configurações','gear']]]];
+function admHub(isA){return ADM_GRP.map(([n,c,L])=>{const it=L.slice();if(n==='AJUSTES'&&isA)it.push(['adm','Administração (dono)','shield']);
+ return '<div class="sect">'+n+'</div><div class="hubg">'+it.map(([v,t,i])=>'<button class="hubb" data-act="ago" data-v="'+v+'"><span class="hi h-'+c+'">'+ic(i)+'</span><b>'+t+'</b></button>').join('')+'</div>'}).join('')}
 
 function greet(){const h=new Date().getHours();return h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,'}
 function critBars(cr){const row=(n,v,ok,sub)=>'<div><div class="row sb"><span class="b sm">'+n+'</span><span class="chip '+(ok?'g':'')+'">'+(ok?ic('check')+' Atingido':v+'%')+'</span></div><div class="bar '+(ok?'':'o')+'"><i style="width:'+v+'%"></i></div><div class="xs mut">'+sub+'</div></div>';
@@ -3425,7 +3538,7 @@ function adminShell(){
  const V={ov:aOv,stu:aStu,mods:aMods,acts:aActs,games:aGames,quiz:aQuiz,sims:aSims,lib:aLib,ach:aAch,items:aItems,rank:aRank,pres:aPres,rep:aRep,set:aSet,adm:aAdm};if(!V[S.aview]||(S.aview==='adm'&&!isA))S.aview='ov';
  return '<div class="app"><aside class="side"><div class="brand"><div class="logo">'+logoSvg()+'</div><div>Soldados Socorristas<small>'+(isA?'PAINEL DO ADMINISTRADOR':'PAINEL DO PROFESSOR')+'</small></div></div>'+nav+'<div class="sp"></div><button data-act="theme">'+ic('sun')+'Tema claro/escuro</button><button data-act="ent-out">'+ic('logout')+'Sair da conta</button></aside>'+
  '<main class="main"><div class="wrap"><div class="topbar"><div class="brand"><div class="logo">'+logoSvg()+'</div><div>'+(isA?'Painel do administrador':'Painel do professor')+'<small>'+esc(tNick(tme()))+'</small></div></div><div class="row"><button class="btn sm sec" data-act="ent-out" aria-label="Trocar de perfil">'+ic('logout')+'</button><button class="btn sm sec" data-act="theme">'+ic('sun')+'</button></div></div>'+
- '<div class="atabs m">'+tabs+'</div>'+(S.local?'':'')+V[S.aview]()+'</div></main></div>'}
+ (S.aview==='ov'?'':'<div class="admback"><button class="btn sm sec" data-act="ago" data-v="ov">'+ic('left')+' Painel</button><span class="admsec">'+esc((ADMV.find(x=>x[0]===S.aview)||['','',''])[1])+'</span></div>')+V[S.aview]()+'</div></main></div>'}
 function hdr(t,sub,btn){return '<div class="row sb"><div><h1>'+t+'</h1>'+(sub?'<p class="mut" style="margin:4px 0 0">'+sub+'</p>':'')+'</div>'+(btn||'')+'</div>'}
 function empty(t,i){return '<div class="card empty">'+ic(i||'info')+'<p>'+t+'</p></div>'}
 
@@ -3434,7 +3547,7 @@ function aOv(){const st=students();const pm=S.mods.filter(m=>m.st==='published')
  const ess=info.reduce((a,x)=>a+x.essay,0);const prog=st.length?Math.round(info.reduce((a,x)=>a+pct(x.cr.done,x.cr.total),0)/st.length):0;const avg=st.length?Math.round(info.reduce((a,x)=>a+x.cr.c2,0)/st.length):0;const okb=info.filter(x=>x.cr.ok1&&x.cr.ok2);
  const rec=[];st.forEach(s=>{if(s.p)s.p.hist.slice(0,5).forEach(h=>rec.push({n:s.nick,h}))});rec.sort((a,b)=>b.h.t-a.h.t);
  const drafts=S.acts.filter(a=>a.st!=='published').length+S.sims.filter(a=>a.st==='draft'||!a.st).length;
- return hdr('Visão geral','Acompanhe a turma em um relance.')+mascAdm(ess)+(S.local?'<div class="notice">'+ic('info')+'<div>Você está no <b>modo local</b>: dados só deste navegador. No modo online (Firebase), os dados ficam sincronizados entre alunos e professores.</div></div>':'')+
+ return hdr('Visão geral','Acompanhe a turma em um relance.')+mascAdm(ess)+admHub(S.isOwner&&S.entry==='admin')+'<div class="sect">RESUMO DA TURMA</div>'+(S.local?'<div class="notice">'+ic('info')+'<div>Você está no <b>modo local</b>: dados só deste navegador. No modo online (Firebase), os dados ficam sincronizados entre alunos e professores.</div></div>':'')+
  '<div class="grid g4"><div class="card stat">'+ico('t','users')+'<div><b>'+st.length+'</b><span class="xs mut">estudantes</span></div></div><div class="card stat">'+ico('b','book')+'<div><b>'+pm.length+'/'+S.mods.length+'</b><span class="xs mut">módulos publicados</span></div></div><div class="card stat">'+ico('o','clip')+'<div><b>'+ess+'</b><span class="xs mut">discursivas a corrigir</span></div></div><div class="card stat">'+ico('g','chart')+'<div><b>'+prog+'%</b><span class="xs mut">progresso geral</span></div></div><div class="card stat">'+ico('p','star')+'<div><b>'+avg+'%</b><span class="xs mut">média nas avaliações</span></div></div><div class="card stat">'+ico('y','shield')+'<div><b>'+okb.length+'</b><span class="xs mut">atingiram os 2 critérios</span></div></div><div class="card stat">'+ico('r','alert')+'<div><b>'+drafts+'</b><span class="xs mut">rascunhos/não publicados</span></div></div></div>'+
  (ess?'<div class="notice">'+ic('clock')+'<div><b>'+ess+' resposta(s) discursiva(s)</b> aguardam sua correção. <button class="btn sm" data-act="ago" data-v="acts" data-p=\'{"tab":"ess"}\'>Corrigir agora</button></div></div>':'')+
  '<div class="grid g2"><div class="card col"><h3>Resultados recentes</h3>'+(rec.length?rec.slice(0,8).map(r=>'<div class="row sb" style="flex-wrap:nowrap"><div class="grow"><b class="sm">'+esc(r.n)+'</b><div class="xs mut">'+esc(r.h.x)+' · '+fdt(r.h.t)+'</div></div><span class="chip p">+'+r.h.p+'</span></div>').join(''):'<p class="mut sm">Sem atividade registrada ainda.</p>')+'</div>'+
