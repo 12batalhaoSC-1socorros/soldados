@@ -3425,6 +3425,14 @@ document.addEventListener('pointerdown',()=>{if(!MUS.gest){MUS.gest=true;musSync
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musPlay(null);else musSync()});
 ACT['mr-music']=guard(async t=>{const r=mrRooms()[t.dataset.c];if(!r||r.hostAcct!==tme())return;const v=r.music===false;await DB.upd('mr_rooms/'+r.code,{music:v});toast(v?'Música da sala ligada.':'Música da sala desligada.','ok',1800)});
 function mrMusicBtn(r){return '<button class="btn sm sec" data-act="mr-music" data-c="'+r.code+'">'+ic('music')+' Música: '+(r.music===false?'desligada':'ligada')+'</button>'}
+/* TOQUE ROBUSTO (Missão Resgate): se a tela for redesenhada entre o dedo descer e subir (sinal de sala, batimentos de outros alunos), o "click" do navegador se perde.
+   Aqui registramos o toque pelo pointerdown/pointerup guardando qual alternativa foi tocada, e disparamos a ação mesmo que o botão tenha sido recriado. */
+(function(){const KEYS={'mr-pick':1,'mr-send':1};let st=null;
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('[data-act]');if(!b||!KEYS[b.dataset.act]||b.disabled){st=null;return}b._tp=1;st={a:b.dataset.act,o:b.dataset.o,x:e.clientX,y:e.clientY,id:e.pointerId,t:Date.now()}},{passive:true});
+ document.addEventListener('pointerup',e=>{const s=st;st=null;if(!s||e.pointerId!==s.id)return;if(Math.abs(e.clientX-s.x)>12||Math.abs(e.clientY-s.y)>12||Date.now()-s.t>1500)return;
+  const cur=e.target.closest&&e.target.closest('[data-act="'+s.a+'"]');if(cur&&cur._tp)return; /* botão intacto: o click normal cuida */
+  if(!S.mr)return;try{if(s.a==='mr-pick')ACT['mr-pick']({dataset:{o:s.o}});else ACT['mr-send']()}catch(er){}},{passive:true});
+})();
 
 function greet(){const h=new Date().getHours();return h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,'}
 function critBars(cr){const row=(n,v,ok,sub)=>'<div><div class="row sb"><span class="b sm">'+n+'</span><span class="chip '+(ok?'g':'')+'">'+(ok?ic('check')+' Atingido':v+'%')+'</span></div><div class="bar '+(ok?'':'o')+'"><i style="width:'+v+'%"></i></div><div class="xs mut">'+sub+'</div></div>';
