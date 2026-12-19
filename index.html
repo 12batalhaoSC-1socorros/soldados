@@ -500,7 +500,8 @@ input,select,textarea{border-radius:14px}
 .hubb{display:flex;align-items:center;gap:10px;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:12px;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.28);margin-bottom:4px;transition:transform .08s,box-shadow .08s}
 :root[data-theme="light"] .hubb{border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .hubb:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
-.hubb b{font-size:.92rem;font-weight:800;line-height:1.15;min-width:0}
+.hubb{min-height:64px;justify-content:flex-start;text-align:left}
+.hubb b{font-size:.9rem;font-weight:800;line-height:1.2;min-width:0;flex:1 1 auto;text-align:left;overflow-wrap:normal;word-break:normal;hyphens:none;display:block}
 .hi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff}
 .hi .ic{width:20px;height:20px;stroke-width:2.2}
 .h-g{background:#357D32}.h-b{background:#2563C9}.h-r{background:#D32F2F}.h-y{background:#FFC83D;color:#1E2B1F}.h-n{background:#4A5E4B;color:#F4EBD0}
@@ -586,6 +587,84 @@ input,select,textarea{border-radius:14px}
 .sw button.on,.citl.on,.invit.on{border-color:var(--gold)!important;background:rgba(255,200,61,.14)!important}
 :root[data-theme="light"] .sw button.on{border-color:#B8861A!important}
 .invit.eq{border-color:var(--gold)!important}
+
+.hubg.hubone{grid-template-columns:1fr}
+@media (min-width:900px){.hubg.hubone{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== PARTE 1: telas do aluno (Atividades, Módulos, Minigames, Conquistas, Perfil) ===== */
+.kick{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--mut)}
+.ring{--p:0;width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(0,0,0,.28) 0)}
+.ring b{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-family:var(--f-s);font-weight:400;font-size:1.05rem}
+/* Atividades */
+.astats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.astat{border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.28);margin-bottom:4px;display:flex;flex-direction:column}
+.astat b{font-family:var(--f-s);font-weight:400;font-size:1.6rem;line-height:1.1}.astat span{font-size:.78rem;font-weight:800}
+.astat.r{background:#5A1D24;color:#FF8A8A}.astat.r span{color:#FFC9C9}
+.astat.g{background:#357D32;color:#fff}.astat.g span{color:#E8F3E4}
+.astat.y{background:var(--gold);color:#1E2B1F}.astat.y span{color:#3B3410}
+.hexn{width:46px;height:50px;flex:none;display:grid;place-items:center;font-family:var(--f-s);font-size:1.25rem;color:#fff;background:#357D32;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.actmod h3{margin:0;line-height:1.2}
+.actrow{border-radius:18px!important}
+.aico{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.3);color:#fff}
+.aico.fx{background:#357D32}.aico.av{background:#C2691A}.aico .ic{width:26px;height:26px}
+/* Módulos */
+.modsum{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--bg2)}
+.modsum .bar{flex:1}.modsum b{font-size:.9rem;white-space:nowrap}
+.mod .mthumb{position:relative}
+.mod .num{width:42px;height:42px;border-radius:12px!important;display:grid;place-items:center;font-family:var(--f-s);font-size:1.4rem!important;padding:0!important;background:#141E15!important;color:#F4EBD0!important;top:10px!important;right:10px!important}
+.mst{position:absolute;left:12px;bottom:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:800;line-height:1.3}
+.mst .ic{width:14px;height:14px}
+.mst.ok{background:#1F4D1D;color:#9BE09B}.mst.go{background:#3A3414;color:var(--gold)}.mst.lk{background:#2A3B2B;color:#B9C4A7}
+.mod.lk .mthumb{filter:saturate(.35)}
+/* Minigames */
+.gico{width:52px;height:52px;border-radius:16px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff}
+.gico .ic{width:28px;height:28px}
+.mrcard{background:var(--cruz)!important;color:#fff;box-shadow:0 6px 0 var(--cruz-d)!important;margin-bottom:6px}
+.mrcard h3{font-family:var(--f-s);font-weight:400;letter-spacing:.05em;text-transform:uppercase;font-size:1.15rem;color:#fff}
+.mrcard .mut,.mrcard .xs{color:#fff!important;opacity:.92}
+.mrcard .gico{width:66px;height:66px;border-radius:20px}.mrcard .gico .ic{width:38px;height:38px}
+.mrcard .btn{background:#fff;color:var(--cruz);box-shadow:0 4px 0 #B9B9B9}
+.gg{gap:12px}
+.gg .gcard{padding:12px;gap:8px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3);margin-bottom:5px}
+.gg .gcard h3{font-family:var(--f-s);font-weight:400;font-size:.92rem;letter-spacing:.03em;text-transform:uppercase;line-height:1.15;color:inherit}
+.gg .gcard .xs,.gg .gcard .mut{color:inherit!important;opacity:.92;font-weight:700}
+.gg .gcard .row.sb{flex-direction:column;align-items:stretch;gap:8px}
+.gg .gcard .btn{background:#fff;color:#1E2B1F;box-shadow:0 4px 0 #B9B9B9;justify-content:center;width:100%}
+.gc-quiz,.gc-seq{background:#2563C9!important}.gc-tf,.gc-illus{background:#357D32!important}.gc-match,.gc-err{background:#D32F2F!important}
+.gc-memo,.gc-rapid{background:#FFC83D!important;color:#1E2B1F!important}.gc-memo .gico,.gc-rapid .gico{color:#1E2B1F}
+.gc-memo .btn,.gc-rapid .btn{background:#1E2B1F!important;color:#FFC83D!important;box-shadow:0 4px 0 #0F150F!important}
+/* Conquistas */
+.card.achsum{display:flex!important;flex-direction:row!important;align-items:center;gap:14px}
+.achsum .big{font-family:var(--f-s);font-size:1.1rem;letter-spacing:.04em;line-height:1.15}
+.achf{gap:8px}
+.card.ach{flex-direction:column!important;align-items:center;text-align:center;gap:8px;padding:14px 10px}
+.card.ach .grow{align-items:center;width:100%}
+.card.ach .row{justify-content:center}
+.card.ach:not(.lk){border:2px solid var(--gold)}
+.card.ach.lk{background:var(--bg2)}
+.card.ach .chip.p{background:#1F4D1D;color:#9BE09B}
+/* Perfil: números, medidores e trilha */
+.nums{gap:10px}
+.nums>div{border-radius:18px;padding:12px;box-shadow:0 4px 0 rgba(0,0,0,.28);margin-bottom:4px;position:relative;display:flex;flex-direction:column;gap:2px}
+.nums b{font-family:var(--f-s);font-weight:400;font-size:1.6rem!important;line-height:1.1}
+.nums>div>div{font-size:.78rem;font-weight:800;opacity:.9}
+.nums .ic{position:absolute;right:12px;top:12px;width:24px;height:24px}
+.nums .n1{background:var(--gold);color:#1E2B1F}.nums .n2{background:var(--blue);color:#fff}.nums .n3{background:#2A3B2B;color:var(--gold)}.nums .n4{background:#357D32;color:#fff}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gauge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.gauge .ring{background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(0,0,0,.28) 0)}
+.gauge.ok .ring{background:conic-gradient(#4FA64B 100%,#4FA64B 0)}
+.lvr{padding:8px 12px!important;border-radius:16px!important;gap:12px;flex-wrap:nowrap!important;align-items:center}
+.lvr>.grow{flex:1;min-width:0}
+.lvd{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--f-s);font-size:.85rem;background:#2F4030;color:var(--mut)}
+.lvr.done .lvd{background:#357D32;color:#fff}.lvr.done .lvd .ic{width:18px;height:18px}
+.lvr.cur{background:#3A3414!important;outline:2px solid var(--gold);outline-offset:-2px}
+.lvr.cur .lvd{background:var(--gold);color:#1E2B1F;box-shadow:0 0 0 4px rgba(255,200,61,.3)}
+.lvr.cur .chip.p{background:var(--gold);color:#1E2B1F}
+:root[data-theme="light"] .astat.r{background:var(--red-s);color:var(--red)}
+:root[data-theme="light"] .lvr.cur{background:var(--yellow-s)!important}
+:root[data-theme="light"] .nums .n3{background:var(--bg2);color:#8A5F00}
+@media (prefers-reduced-motion:reduce){.gcard,.mod{transition:none}}
 </style>
 <div id="root"></div><div id="toasts" class="toasts" aria-live="polite"></div><div id="modal"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -3386,7 +3465,7 @@ const ADM_GRP=[['TURMA','g',[['stu','Estudantes','users'],['pres','Avaliações 
  ['RECOMPENSAS','y',[['ach','Conquistas','medal'],['items','Criador de itens','star']]],
  ['AJUSTES','n',[['set','Configurações','gear']]]];
 function admHub(isA){return ADM_GRP.map(([n,c,L])=>{const it=L.slice();if(n==='AJUSTES'&&isA)it.push(['adm','Administração (dono)','shield']);
- return '<div class="sect">'+n+'</div><div class="hubg">'+it.map(([v,t,i])=>'<button class="hubb" data-act="ago" data-v="'+v+'"><span class="hi h-'+c+'">'+ic(i)+'</span><b>'+t+'</b></button>').join('')+'</div>'}).join('')}
+ return '<div class="sect">'+n+'</div><div class="hubg'+(n==='AJUSTES'?' hubone':'')+'">'+it.map(([v,t,i])=>'<button class="hubb" data-act="ago" data-v="'+v+'"><span class="hi h-'+c+'">'+ic(i)+'</span><b>'+t+'</b></button>').join('')+'</div>'}).join('')}
 
 /* ===== MÚSICA (v3): trilha ORIGINAL da Missão Resgate, gerada no próprio aparelho (Web Audio). Sem arquivos, sem direitos autorais. O app em si não toca música. ===== */
 const MUS={ctx:null,out:null,tr:null,tm:null,step:0,next:0,gest:false};
@@ -3435,6 +3514,7 @@ function mrMusicBtn(r){return '<button class="btn sm sec" data-act="mr-music" da
 })();
 
 function greet(){const h=new Date().getHours();return h<12?'Bom dia,':h<18?'Boa tarde,':'Boa noite,'}
+function critGauge(n,v,ok,sub){return '<div class="gauge'+(ok?' ok':'')+'"><div class="ring" style="--p:'+v+'"><b>'+v+'%</b></div><div class="b sm">'+n+'</div><div class="xs mut">'+sub+'</div></div>'}
 function critBars(cr){const row=(n,v,ok,sub)=>'<div><div class="row sb"><span class="b sm">'+n+'</span><span class="chip '+(ok?'g':'')+'">'+(ok?ic('check')+' Atingido':v+'%')+'</span></div><div class="bar '+(ok?'':'o')+'"><i style="width:'+v+'%"></i></div><div class="xs mut">'+sub+'</div></div>';
  return row('1 · Conquistas e objetivos',cr.c1,cr.ok1,cr.done+' módulos + '+cr.unl+' conquistas de '+(cr.total+cr.ach)+' · meta '+S.cfg.crit1+'%')+row('2 · Desempenho nas avaliações',cr.c2,cr.ok2,'média de '+cr.nAs+' avaliações · meta '+S.cfg.crit2+'%')}
 function modIco(m){const c=ICOCOL[((m.n||m.ord||1)-1)%ICOCOL.length];return '<div class="ico '+c+'" style="width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none">'+ic(m.icon||'book')+'</div>'}
@@ -3448,8 +3528,9 @@ function achRow(a,got){const p=S.priv;const un=p.ach[a.id];return '<div class="a
 function vMods(){const p=S.priv;const list=S.mods.filter(m=>m.st!=='draft');
  return reviewNote()+'<div><h1>Módulos</h1><p class="mut">Aprenda no seu ritmo. Você pode revisar qualquer módulo liberado.</p></div>'+
  (S.cfg.sequential?'<div class="notice t">'+ic('info')+'<div>Os módulos são liberados em sequência: conclua um para abrir o próximo.</div></div>':'')+
+ (list.length?'<div class="modsum"><div class="bar"><i style="width:'+pct(list.filter(m=>p.mods[m.id]&&p.mods[m.id].done).length,list.length)+'%"></i></div><b>'+list.filter(m=>p.mods[m.id]&&p.mods[m.id].done).length+' de '+list.length+' concluídos</b></div>':'')+
  '<div class="grid g3">'+list.map(m=>{const ac=modAccess(m);const pc=modPct(m);const done=p.mods[m.id]&&p.mods[m.id].done;
-  return '<div class="card mod '+(ac!=='open'?'lk':'')+'" data-act="mod-open" data-id="'+m.id+'" role="button" tabindex="0"><span class="num">'+(m.n||m.ord)+'</span><div class="mthumb">'+coverArt(m.id)+'</div><div class="row" style="flex-wrap:nowrap">'+modIco(m)+'<h3>'+esc(m.title)+'</h3></div><p class="xs mut">'+esc((m.intro||'').slice(0,110))+(m.intro&&m.intro.length>110?'…':'')+'</p>'+
+  return '<div class="card mod '+(ac!=='open'?'lk':'')+'" data-act="mod-open" data-id="'+m.id+'" role="button" tabindex="0"><span class="num">'+(m.n||m.ord)+'</span><div class="mthumb">'+coverArt(m.id)+(ac!=='open'?'<span class="mst lk">'+ic('lock')+' Bloqueado</span>':(done?'<span class="mst ok">'+ic('check')+' Concluído</span>':(pc>0?'<span class="mst go">Em andamento</span>':'')))+'</div><div class="row" style="flex-wrap:nowrap">'+modIco(m)+'<h3>'+esc(m.title)+'</h3></div><p class="xs mut">'+esc((m.intro||'').slice(0,110))+(m.intro&&m.intro.length>110?'…':'')+'</p>'+
   (ac==='locked'?'<span class="chip">'+ic('lock')+' Bloqueado</span>':'<div class="bar '+(done?'':'o')+'"><i style="width:'+pc+'%"></i></div><div class="row sb"><span class="xs mut">'+pc+'%</span>'+(done?'<span class="chip g">'+ic('check')+' Concluído</span>':'')+'</div>')+'</div>'}).join('')+'</div>'+(list.length?'':'<div class="card empty">'+ic('book')+'<p>Nenhum módulo publicado ainda.</p></div>')}
 ACT['mod-open']=t=>{const m=S.mods.find(x=>x.id===t.dataset.id);if(!m)return;const ac=modAccess(m);if(ac!=='open'){toast('Este módulo está bloqueado pelo professor'+(S.cfg.sequential?' ou aguarda a conclusão do anterior':'')+'.','err');return}S.view='mods';S.p={id:m.id,page:0};S.lock=false;render();window.scrollTo(0,0)};
 function modPages(m){const secs=m.sections||[];const pub=k=>(S.acts||[]).some(a=>a.mod===m.id&&a.kind===k&&a.st==='published');
@@ -3495,17 +3576,20 @@ ACT['act-go']=t=>{const a=S.acts.find(x=>x.id===t.dataset.id);if(!a)return;const
 
 /* ---------- Atividades ---------- */
 function vActs(){const p=S.priv,g=S.raw.grades[S.privKey]||{};const mods=S.mods.filter(m=>m.st==='published'&&modAccess(m)==='open');
- const blocks=mods.map(m=>{const as=S.acts.filter(a=>a.mod===m.id&&a.st==='published');if(!as.length)return'';
-  return '<div class="card col"><div class="row">'+modIco(m)+'<h3>Módulo '+(m.n||m.ord)+' · '+esc(m.title)+'</h3></div>'+as.map(a=>{const r=p.acts[a.id];let ess='';
+ let nP=0,nD=0,sm=0;mods.forEach(m=>S.acts.filter(a=>a.mod===m.id&&a.st==='published').forEach(a=>{const r=p.acts[a.id];if(r){nD++;sm+=(+r.best||0)}else nP++}));
+ const stat=(v,l,c)=>'<div class="astat '+c+'"><b>'+v+'</b><span>'+l+'</span></div>';
+ const blocks=mods.map(m=>{const as=S.acts.filter(a=>a.mod===m.id&&a.st==='published');if(!as.length)return'';const dn=as.filter(a=>p.acts[a.id]).length;
+  return '<div class="card col actmod"><div class="row" style="flex-wrap:nowrap;gap:12px"><span class="hexn">'+(m.n||m.ord)+'</span><div class="grow"><div class="kick">MÓDULO '+(m.n||m.ord)+'</div><h3>'+esc(m.title)+'</h3></div><span class="chip y">'+dn+'/'+as.length+'</span></div>'+as.map(a=>{const r=p.acts[a.id];let ess='';
    if(r&&r.last)Object.entries(r.last.r||{}).forEach(([q,v])=>{if(v===-1){const gg=g.es&&g.es[q];ess+=gg?'<div class="notice t" style="margin-top:6px">'+ic('check')+'<div><b>Discursiva corrigida: '+gg.s+'/'+gg.m+'</b>'+(gg.c?'<br>'+esc(gg.c):'')+'</div></div>':'<div class="notice" style="margin-top:6px">'+ic('clock')+'<div>Discursiva aguardando correção do professor.</div></div>'}});
-   return '<div class="card flat"><div class="row sb" style="flex-wrap:nowrap"><div class="grow"><div class="b sm">'+esc(a.title)+'</div><div class="row" style="gap:6px"><span class="chip '+(a.kind==='assessment'?'o':'t')+'">'+(a.kind==='assessment'?'Avaliação':'Fixação')+'</span><span class="chip">'+(a.questions||[]).length+' questões</span>'+(r?'<span class="chip '+(r.best>=90?'g':'y')+'">Melhor: '+r.best+'%</span><span class="chip">'+r.n+'x</span>':'<span class="chip r">Pendente</span>')+'</div></div><button class="btn sm '+(r?'sec':'')+'" data-act="act-go" data-id="'+a.id+'">'+(r?'Refazer':'Fazer')+'</button></div>'+ess+'</div>'}).join('')+'</div>'}).join('');
- return '<div><h1>Atividades</h1><p class="mut">Fixação e avaliações dos módulos liberados. Questões objetivas são corrigidas na hora.</p></div>'+(blocks||'<div class="card empty">'+ic('clip')+'<p>Nenhuma atividade disponível. Abra um módulo liberado.</p></div>')}
+   const as_=a.kind==='assessment';
+   return '<div class="card flat actrow"><div class="row sb" style="flex-wrap:nowrap;gap:12px"><span class="aico '+(as_?'av':'fx')+'">'+ic(as_?'clip':'flag')+'</span><div class="grow"><div class="b sm">'+esc(a.title)+'</div><div class="row" style="gap:6px"><span class="chip '+(as_?'o':'t')+'">'+(as_?'Avaliação':'Fixação')+'</span><span class="chip">'+(a.questions||[]).length+' questões</span>'+(r?'<span class="chip '+(r.best>=90?'g':'y')+'">Melhor: '+r.best+'%</span><span class="chip">'+r.n+'x</span>':'<span class="chip r">'+ic('clock')+' Pendente</span>')+'</div></div><button class="btn sm '+(r?'sec':'')+'" data-act="act-go" data-id="'+a.id+'">'+(r?'Refazer':'Fazer')+'</button></div>'+ess+'</div>'}).join('')+'</div>'}).join('');
+ return '<div><h1>Atividades</h1><p class="mut">Fixação e avaliações dos módulos liberados. Questões objetivas são corrigidas na hora.</p></div>'+(blocks?'<div class="astats">'+stat(nP,'pendentes','r')+stat(nD,'feitas','g')+stat(nD?Math.round(sm/nD)+'%':'—','média','y')+'</div>':'')+(blocks||'<div class="card empty">'+ic('clip')+'<p>Nenhuma atividade disponível. Abra um módulo liberado.</p></div>')}
 
 /* ---------- Minigames ---------- */
 function vGames(){if(S.mrv)return mrStu();const p=S.priv;const am=availMods();
  return '<div><h1>Minigames</h1><p class="mut">Revise o que já estudou. Cada pergunta só rende pontos na <b>primeira vez</b> que você acerta, e há limite diário de '+S.cfg.dailyCap+' pontos de desafio.</p></div>'+
  '<div class="notice t">'+ic('info')+'<div>Perguntas liberadas dos módulos: '+am.map(m=>m.n||m.ord).join(', ')+'. Novos módulos entram nos desafios quando você começa a estudá-los.</div></div>'+
- mrStuCard()+'<div class="grid g2">'+GAMES.map(g=>{const rec=p.games[g.id];const on=S.cfg.games[g.id];return '<div class="card col gcard" style="'+(on?'':'opacity:.55')+'">'+gameArt(g.id)+'<div class="row" style="flex-wrap:nowrap"><div class="grow"><h3>'+g.n+'</h3><div class="xs mut">'+g.d+'</div></div></div><div class="row sb"><span class="xs mut">'+(rec?rec.n+' partida(s) · melhor: '+rec.best:'Nunca jogado')+'</span><button class="btn sm" data-act="gstart" data-g="'+g.id+'" '+(on?'':'disabled')+'>'+(on?'Jogar':'Desativado')+' '+ic('right')+'</button></div></div>'}).join('')+'</div>'}
+ mrStuCard()+'<div class="sect">TREINO SOLO</div><div class="grid g2 gg">'+GAMES.map(g=>{const rec=p.games[g.id];const on=S.cfg.games[g.id];return '<div class="card col gcard gc-'+g.id+'" style="'+(on?'':'opacity:.55')+'"><span class="gico">'+ic(g.ic)+'</span><div class="row" style="flex-wrap:nowrap"><div class="grow"><h3>'+g.n+'</h3><div class="xs mut">'+g.d+'</div></div></div><div class="row sb"><span class="xs mut">'+(rec?rec.n+' partida(s) · melhor: '+rec.best:'Nunca jogado')+'</span><button class="btn sm" data-act="gstart" data-g="'+g.id+'" '+(on?'':'disabled')+'>'+(on?'Jogar':'Desativado')+' '+ic('right')+'</button></div></div>'}).join('')+'</div>'}
 
 /* ---------- Simulações ---------- */
 function vSims(){const p=S.priv;const list=S.sims.filter(s=>s.st==='published'||s.st==='locked');const mo=id=>{const m=S.mods.find(x=>x.id===id);return m?'Módulo '+(m.n||m.ord):''};
@@ -3556,9 +3640,10 @@ function simView0(){const Z=S.sim,s=simFind(Z.id);if(!s)return '<div class="card
 
 /* ---------- Conquistas ---------- */
 function vAch(){const p=S.priv,st=statsOf(p);const on=S.ach.filter(a=>a.st!=='off');const un=on.filter(a=>p.ach[a.id]).length;
- return '<div><h1>Conquistas</h1><p class="mut">'+un+' de '+on.length+' desbloqueadas. Algumas liberam itens para o seu avatar.</p></div><div class="bar p"><i style="width:'+pct(un,on.length)+'%"></i></div>'+
- CATS.map(c=>{const l=on.filter(a=>a.cat===c);if(!l.length)return'';return '<div class="col"><div class="row"><div class="ico p" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center">'+ic(CATICON[c])+'</div><h2>'+c+'</h2></div><div class="grid g2">'+l.map(a=>{const got=p.ach[a.id];const cur=a.type==='mod'?(p.mods[a.ref]&&p.mods[a.ref].done?1:0):(st[a.type]||0);const v=+a.value||1;
+ return '<div><h1>Conquistas</h1><p class="mut">'+un+' de '+on.length+' desbloqueadas. Algumas liberam itens para o seu avatar.</p></div><div class="card achsum"><div class="ring" style="--p:'+pct(un,on.length)+'"><b>'+un+'</b></div><div class="grow"><div class="kick">SUA COLEÇÃO</div><div class="big">'+un+' DE '+on.length+' MEDALHAS</div></div></div><div class="sw achf">'+[['all','Todas'],['got','Conquistadas'],['lk','Bloqueadas']].map(([k,n])=>'<button class="'+((S.achF||'all')===k?'on':'')+'" data-act="ach-f" data-k="'+k+'">'+n+'</button>').join('')+'</div>'+
+ CATS.map(c=>{const l=on.filter(a=>a.cat===c&&((S.achF||'all')==='all'||((S.achF==='got')===!!p.ach[a.id])));if(!l.length)return'';return '<div class="col"><div class="row"><div class="ico p" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center">'+ic(CATICON[c])+'</div><h2>'+c+'</h2></div><div class="grid g2">'+l.map(a=>{const got=p.ach[a.id];const cur=a.type==='mod'?(p.mods[a.ref]&&p.mods[a.ref].done?1:0):(st[a.type]||0);const v=+a.value||1;
   return '<div class="card ach '+(got?'':'lk')+'"><div class="medal">'+medalSvg(a.icon||'medal',a.cat,!got)+'</div><div class="grow col" style="gap:4px"><div class="b">'+esc(a.name)+'</div><div class="xs mut">'+esc(a.desc)+'</div>'+(got?'<span class="chip p">Desbloqueada em '+fdate(got)+'</span>':'<div class="bar p"><i style="width:'+Math.min(100,pct(cur,v))+'%"></i></div><div class="xs mut">'+Math.min(cur,v)+' / '+v+'</div>')+'<div class="row" style="gap:6px"><span class="chip y">+'+S.cfg.pts.ach+' pts</span>'+achRews(a).map(k=>'<span class="chip p">'+ic('user')+' '+rewardName(k)+'</span>').join('')+'</div></div></div>'}).join('')+'</div></div>'}).join('')}
+ACT['ach-f']=t=>{S.achF=t.dataset.k;render()};
 function rewardName(r){const it=itemByKey(r);return it?it.n:r}
 
 /* ---------- Ranking ---------- */
@@ -3576,8 +3661,8 @@ ACT['rk-per']=t=>{S.p={per:t.dataset.k};render()};
 function vMe(){const p=S.priv,tab=S.p.tab||'res';const T=myTotal(),L=lvlOf(T);
  const tabs=[['res','Resumo'],['av','Avatar'],['inv','Inventário'],['hist','Histórico'],['conta','Conta']].map(([k,n])=>'<button class="'+(tab===k?'on':'')+'" data-act="me-tab" data-k="'+k+'">'+n+'</button>').join('');let b='';
  if(tab==='res'){const cr=criteria(p),g=S.raw.grades[S.privKey]||{};const pres=(g.pres||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];const simsR=Object.entries(p.sims).filter(([i,r])=>r.n>0);
-  b='<div class="grid g2"><div class="card col"><h3>Meus números</h3><div class="grid g2"><div><b style="font-size:1.4rem">'+T+'</b><div class="xs mut">pontos</div></div><div><b style="font-size:1.4rem">'+L.L+'</b><div class="xs mut">nível · '+L.name+'</div></div><div><b style="font-size:1.4rem">'+Object.keys(p.ach).length+'</b><div class="xs mut">conquistas</div></div><div><b style="font-size:1.4rem">'+cr.done+'/'+cr.total+'</b><div class="xs mut">módulos concluídos</div></div></div></div>'+
-  '<div class="card col"><h3>Critérios de conclusão</h3>'+critBars(cr)+'</div></div>'+'<div class="card col"><h3>Trilha de níveis</h3><p class="sm mut" style="margin:0">20 níveis. O título muda a cada 2 níveis; o nível 20 é <b>SOCORRISTA PREMIUM</b>.</p><div class="col" style="gap:6px">'+lvlTable().map((x,i)=>'<div class="row sb" style="padding:6px 10px;border-radius:12px;'+(L.L===i+1?'background:var(--purple-s);outline:2px solid var(--purple)':(L.L>i+1?'background:var(--green-s)':''))+'"><span><b>Nível '+(i+1)+'</b> · '+esc(lvlTitle(i+1))+(L.L===i+1?' <span class="chip p">você está aqui</span>':'')+((levelRew()[i+1]||[]).length?'<br><span class="xs">'+ic('user')+' Recompensa: '+levelRew()[i+1].map(k=>esc(rewardName(k))).join(', ')+'</span>':'')+'</span><span class="xs mut">'+x+' pts</span></div>').join('')+'</div></div>'+
+  b='<div class="grid g2"><div class="card col"><h3>Meus números</h3><div class="grid g2 nums"><div class="n1">'+ic('star')+'<b>'+T+'</b><div>pontos</div></div><div class="n2">'+ic('bolt')+'<b>'+L.L+'</b><div>nível · '+L.name+'</div></div><div class="n3">'+ic('medal')+'<b>'+Object.keys(p.ach).length+'</b><div>conquistas</div></div><div class="n4">'+ic('book')+'<b>'+cr.done+'/'+cr.total+'</b><div>módulos concluídos</div></div></div></div>'+
+  '<div class="card col"><h3>Critérios de conclusão</h3><div class="gauges">'+critGauge('Conquistas e objetivos',cr.c1,cr.ok1,'meta '+S.cfg.crit1+'%')+critGauge('Desempenho nas avaliações',cr.c2,cr.ok2,'meta '+S.cfg.crit2+'%')+'</div>'+critBars(cr)+'</div></div>'+'<div class="card col"><h3>Trilha de níveis</h3><p class="sm mut" style="margin:0">20 níveis. O título muda a cada 2 níveis; o nível 20 é <b>SOCORRISTA PREMIUM</b>.</p><div class="col" style="gap:6px">'+lvlTable().map((x,i)=>'<div class="row sb lvr '+(L.L===i+1?'cur':(L.L>i+1?'done':''))+'"><span class="lvd">'+(L.L>i+1?ic('check'):(i+1))+'</span><span class="grow"><b>Nível '+(i+1)+'</b> · '+esc(lvlTitle(i+1))+(L.L===i+1?' <span class="chip p">você está aqui</span>':'')+((levelRew()[i+1]||[]).length?'<br><span class="xs">'+ic('user')+' Recompensa: '+levelRew()[i+1].map(k=>esc(rewardName(k))).join(', ')+'</span>':'')+'</span><span class="xs mut">'+x+' pts</span></div>').join('')+'</div></div>'+
   '<div class="card col"><h3>Avaliação presencial</h3>'+(pres?'<div class="row"><span class="chip '+(pres.res==='Aprovado'?'g':'y')+'">'+esc(pres.res)+'</span><span class="sm">'+fdate(pres.date)+' · avaliador(a) '+esc(pres.who||'—')+'</span></div>'+(pres.obs?'<p class="sm mut" style="margin:0">'+esc(pres.obs)+'</p>':''):'<p class="mut sm" style="margin:0">Ainda sem registro. Ela é feita pessoalmente por um profissional qualificado e não depende das notas digitais.</p>')+'</div>'+
   '<div class="card col"><h3>Desempenho nas simulações</h3>'+(simsR.length?simsR.map(([i,r])=>{const s=S.sims.find(x=>x.id===i);return '<div class="row sb"><span class="sm">'+esc(s?s.title:i)+'</span><span class="chip '+(r.best>=90?'g':r.best>=60?'y':'r')+'">Melhor '+r.best+'% · '+r.n+'x</span></div>'}).join(''):'<p class="mut sm" style="margin:0">Você ainda não fez simulações.</p>')+'</div>'}
  else if(tab==='av'){const A=normAv(Object.assign({},S.avDraft||p.av));const own=k=>ownsItem(p,k);const view=S.avView||'bust';
@@ -4427,7 +4512,7 @@ ACT['mr-av']=async t=>{if(!S.mr)return;const k=t.dataset.k;let v=t.dataset.v;if(
  const a=normAv(Object.assign({},S.mr.av||S.priv.av));a[k]=v;S.mr.av=a;render();try{await DB.upd('mr_p/'+S.uid,{av:clone(a)})}catch(e){}};
 ACT['mr-av-reset']=async()=>{if(!S.mr)return;const a=clone(normAv(S.priv.av));S.mr.av=a;render();try{await DB.upd('mr_p/'+S.uid,{av:a})}catch(e){}toast('Avatar restaurado.','ok',1600)};
 function mrStuCard(){const joined=S.mr&&S.mr.code;
- return '<div class="card col" style="border:2px solid var(--purple,#6c4de6)"><div class="row" style="gap:12px;flex-wrap:nowrap">'+ico('p','trophy')+'<div class="grow"><h3 style="margin:0">Missão Resgate</h3><div class="xs mut">Quiz ao vivo com a turma, liderado pelo professor. Entre com o código da sala.</div></div></div><div class="row sb" style="flex-wrap:wrap;gap:8px">'+(joined?'<span class="xs mut">Você está na sala '+esc(S.mr.code)+'</span>':'<span class="xs mut">Peça o código ao professor</span>')+'<button class="btn sm" data-act="'+(joined?'mr-resume':'mr-go')+'">'+(joined?'Voltar à sala':'Entrar com código')+' '+ic('right')+'</button></div></div>'}
+ return '<div class="card col mrcard"><div class="row" style="gap:12px;flex-wrap:nowrap"><span class="gico">'+ic('cross')+'</span>'+'<div class="grow"><h3 style="margin:0">Missão Resgate</h3><div class="xs mut">Quiz ao vivo com a turma, liderado pelo professor. Entre com o código da sala.</div></div></div><div class="row sb" style="flex-wrap:wrap;gap:8px">'+(joined?'<span class="xs mut">Você está na sala '+esc(S.mr.code)+'</span>':'<span class="xs mut">Peça o código ao professor</span>')+'<button class="btn sm" data-act="'+(joined?'mr-resume':'mr-go')+'">'+(joined?'Voltar à sala':'Entrar com código')+' '+ic('right')+'</button></div></div>'}
 ACT['mr-resume']=()=>{S.mrv='room';render()};
 function mrStu(){
  if(S.mrv==='code'||!S.mr)return mrCodeView();
