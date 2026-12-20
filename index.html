@@ -665,6 +665,47 @@ input,select,textarea{border-radius:14px}
 :root[data-theme="light"] .lvr.cur{background:var(--yellow-s)!important}
 :root[data-theme="light"] .nums .n3{background:var(--bg2);color:#8A5F00}
 @media (prefers-reduced-motion:reduce){.gcard,.mod{transition:none}}
+
+/* ===== PARTE 1 · rodada 2: fidelidade à prévia ===== */
+.actrow{background:var(--bg2)!important;padding:12px!important;box-shadow:none!important;border:0!important}
+.actmod{gap:12px}
+.mod .modft{margin-top:2px}.mod .bar{height:10px}.mod p.xs{font-size:.82rem;line-height:1.35}
+.mod .bar i{background:linear-gradient(90deg,#FFC83D,#FFE08A)}
+.gg{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.gg .gcard h3{font-size:.8rem}
+.gg .gcard .gico{width:48px;height:48px}
+.gg .gcard .btn svg{display:none}
+.mrcard .row.sb{flex-wrap:nowrap!important;align-items:center}
+.mrcard .row.sb .btn{flex:none}
+.achg{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+.card.ach .b{font-size:.95rem}
+.achg .ach .chip{font-size:.72rem}
+.col:has(>.row>h2) h2{font-family:var(--f-s);color:var(--gold);font-size:.95rem;letter-spacing:.06em}
+:root[data-theme="light"] .col:has(>.row>h2) h2{color:#8A5F00}
+.hero .chip{text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+.hero .bat{margin-top:6px;color:#DCEBD2;font-weight:700}
+.plain{display:flex;flex-direction:column;gap:10px}
+.nums{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.gauges~div .row.sb,.gauges~div .bar{display:none}
+.gauges~div{margin-top:2px}
+.card .sect{margin:2px 0 0}
+
+/* ===== Associação (rodada 3) ===== */
+.mgbar{margin:12px 0}
+.mghead{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-family:'Black Ops One',system-ui;font-size:11px;letter-spacing:.08em;color:var(--sage,#B9C4A7);margin:6px 2px}
+.mggrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.mgcell{display:flex;min-width:0}
+.mgt{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;padding:10px;border-radius:14px;border:2px solid rgba(185,196,167,.28);background:#35493A;color:#F4EBD0;font:600 13px/1.3 Nunito,system-ui,sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.28);cursor:pointer;min-height:76px;overflow-wrap:anywhere}
+.mgt .mgx{flex:1;min-width:0}
+.mgn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);font:700 13px Nunito,system-ui;color:#F4EBD0}
+.mgn svg{width:16px;height:16px}
+.mgr{flex-direction:row}
+.mgt.sel{border-color:#FFC83D;background:#43603F;transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.28),0 0 0 3px rgba(255,200,61,.35)}
+.mgt.done{cursor:default;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.28);transform:translateY(2px)}
+.mgt.pc0.done{background:#357D32;border-color:#4fa24b}.mgt.pc1.done{background:#2563C9;border-color:#4f86e0}
+.mgt.pc2.done{background:#B8861A;border-color:#FFC83D}.mgt.pc3.done{background:#D32F2F;border-color:#ec6a6a}
+.mgl.pc0 .mgn{background:#357D32}.mgl.pc1 .mgn{background:#2563C9}.mgl.pc2 .mgn{background:#B8861A}.mgl.pc3 .mgn{background:#D32F2F}
+.mgt.done .mgn{background:rgba(255,255,255,.25)}
 </style>
 <div id="root"></div><div id="toasts" class="toasts" aria-live="polite"></div><div id="modal"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2569,7 +2610,7 @@ ACT.luser=t=>{if(S.priv)flush();S.forceLocal=true;tryLS.set('ss_luid',t.dataset.
 ACT.lreset=()=>confirmBox('Apagar dados locais?','Remove todos os dados do modo local deste navegador.','lreset2',{},'Apagar');
 ACT.lreset2=()=>{DB.L={};DB.save();closeModal();S.priv=null;boot()};
 ACT.go=t=>go(t.dataset.v,t.dataset.p?JSON.parse(t.dataset.p):{});
-function go(v,p){if(v==='ach'&&S.priv)try{tryLS.set('ach_seen',String(Object.keys(S.priv.ach||{}).length))}catch(e){}S.view=v;S.p=p||{};S.lock=false;S.more=false;S.run=null;if(v!=='sims')S.sim=null;if(v!=='games')S.game=null;render();window.scrollTo(0,0)}
+function go(v,p){if(v==='ach'&&S.priv)try{tryLS.set('ach_seen',String(Object.keys(S.priv.ach||{}).length))}catch(e){}S.view=v;S.p=p||{};S.lock=false;S.more=false;S.run=null;if(v!=='sims')S.sim=null;S.game=null;render();window.scrollTo(0,0)}
 function ago(v,p){S.aview=v;S.ap=p||{};S.lock=false;render();window.scrollTo(0,0)}
 ACT.ago=t=>ago(t.dataset.v,t.dataset.p?JSON.parse(t.dataset.p):{});
 
@@ -2608,6 +2649,7 @@ function pwUnlocked(){if(S.isOwner)return true;const d=pwDoc();if(!d)return fals
 
 /* ===== ÍCONES (traço, 24x24) ===== */
 const IC={
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
 book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
@@ -2998,7 +3040,7 @@ function coverArt(id,small){const a=COVERS[id]||['park','#19B5A5',[V('a','kit',5
  return '<div class="cover"><svg viewBox="0 0 200 120" role="img" aria-label="Ilustração do módulo">'+sceneInner(a[0],a[2],{labels:false})+'<rect width="200" height="120" fill="'+a[1]+'" opacity=".1"/><rect width="200" height="120" fill="none" stroke="#fff" stroke-opacity=".0"/></svg></div>'}
 const ICOCOL=['t','o','p','g','y','b','r'];
 /* ---- medalhas por categoria: forma + cor próprias, anel roxo comum ---- */
-const CATSTYLE={Aprendizagem:{s:'hex',a:'#19B5A5',b:'#0e8478'},Conhecimento:{s:'shield',a:'#2B6CE4',b:'#1d4fb0'},'Simulações':{s:'oct',a:'#FF8A3D',b:'#d96a1c'},'Dedicação':{s:'circle',a:'#FF6A1F',b:'#d4480a'},'Evolução':{s:'star',a:'#2FB66A',b:'#1f8a4d'},Destaque:{s:'crown',a:'#FFB020',b:'#d98b0f'},'Missão Resgate':{s:'shield',a:'#E5484D',b:'#b52e33'}};
+const CATSTYLE={Aprendizagem:{s:'hex',a:'#FFC83D',b:'#B8861A'},Conhecimento:{s:'shield',a:'#FFC83D',b:'#B8861A'},'Simulações':{s:'oct',a:'#FFC83D',b:'#B8861A'},'Dedicação':{s:'circle',a:'#FFC83D',b:'#B8861A'},'Evolução':{s:'star',a:'#FFC83D',b:'#B8861A'},Destaque:{s:'crown',a:'#FFC83D',b:'#B8861A'},'Missão Resgate':{s:'shield',a:'#FFC83D',b:'#B8861A'}};
 const SHAPEP={hex:'M32 6L56 20V48L32 62L8 48V20Z',shield:'M32 6L56 14V36C56 50 44 58 32 63C20 58 8 50 8 36V14Z',oct:'M21 6H43L58 21V43L43 58H21L6 43V21Z',circle:'M32 6A26 26 0 1 1 31.9 6Z',star:'M32 4L39.5 22 59 23.5 44 36 49 55 32 45 15 55 20 36 5 23.5 24.5 22Z',crown:'M8 52V20L22 32 32 10 42 32 56 20V52Z'};
 function medalSvg(icon,cat,locked,cls){const st=CATSTYLE[cat]||CATSTYLE.Aprendizagem;const id='mg'+(Math.random()*1e6|0);
  const p=SHAPEP[st.s];const ic24=(IC[icon]||IC.medal||'');
@@ -3194,11 +3236,13 @@ function gameView(){const G=S.game;
   '<div class="fc '+(G.fl?'fl':'')+'" data-act="mm-flip" role="button" tabindex="0" aria-label="Virar cartão"><div><div class="f f1"><span>'+esc(c.q)+'<br><small style="opacity:.7;font-weight:500">toque para virar</small></span></div><div class="f f2"><span>'+esc(c.a)+'</span></div></div></div>'+
   (G.fl?'<div class="grid g2"><button class="btn org" data-act="mm-rate" data-k="a">Preciso rever</button><button class="btn" data-act="mm-rate" data-k="k">Eu sabia!</button></div>':'<p class="tc mut sm">Tente lembrar a resposta antes de virar.</p>')+'</div>'}
  if(G.t==='match'){const P=G.pairs;
-  const L=P.map((c,i)=>'<button class="opt '+(G.done[i]?'done':'')+' '+(G.sel===i?'sel':'')+'" data-act="gm-l" data-i="'+i+'">'+esc(c.q)+'</button>').join('');
-  const R=G.R.map(j=>'<button class="opt '+(G.done[j]?'done':'')+'" data-act="gm-r" data-i="'+j+'">'+esc(P[j].a)+'</button>').join('');
+  const nd=Object.keys(G.done).length;
+  const L=P.map((c,i)=>'<button class="mgt mgl pc'+i+' '+(G.done[i]?'done':'')+' '+(G.sel===i?'sel':'')+'" data-act="gm-l" data-i="'+i+'"><span class="mgn">'+(G.done[i]?ic('check'):(i+1))+'</span><span class="mgx">'+esc(c.q)+'</span></button>').join('');
+  const R=G.R.map(j=>'<button class="mgt mgr pc'+j+' '+(G.done[j]?'done':'')+'" data-act="gm-r" data-i="'+j+'"><span class="mgx">'+esc(P[j].a)+'</span>'+(G.done[j]?'<span class="mgn">'+ic('check')+'</span>':'')+'</button>').join('');
+  const MGR=P.map((c,i)=>'<div class="mgcell">'+L.split('</button>')[i]+'</button></div><div class="mgcell">'+R.split('</button>')[i]+'</button></div>').join('');
   return '<div class="wrap" style="max-width:720px"><div class="row sb"><button class="btn ghost" data-act="go" data-v="games">'+ic('left')+' Sair</button><span class="b">Associação</span><span class="chip g">'+G.right+' ✔ · '+G.wrong+' ✘</span></div>'+
-  (G.fin?'<div class="card tc col" style="align-items:center"><h2>Rodada completa!</h2><p class="mut">'+G.right+' acertos e '+G.wrong+' tentativas erradas.</p><div class="row"><button class="btn" data-act="gstart" data-g="match">Nova rodada</button><button class="btn sec" data-act="go" data-v="games">Concluir</button></div></div>':'<p class="mut sm">Toque em um termo à esquerda e depois na definição que combina.</p>')+
-  '<div class="mt"><div class="col">'+L+'</div><div class="col">'+R+'</div></div></div>'}
+  (G.fin?'<div class="card tc col" style="align-items:center"><h2>Rodada completa!</h2><p class="mut">'+G.right+' acertos e '+G.wrong+' tentativas erradas.</p><div class="row"><button class="btn" data-act="gstart" data-g="match">Nova rodada</button><button class="btn sec" data-act="go" data-v="games">Concluir</button></div></div>':'<div class="mgbar"><div class="row sb"><span class="kick">ASSOCIAÇÃO</span><span class="xs mut">'+nd+' de '+P.length+' pares</span></div><div class="bar"><i style="width:'+Math.round(100*nd/P.length)+'%"></i></div><p class="mut sm" style="margin:8px 0 0">'+(G.sel==null?'1) Toque em um <b>termo</b> à esquerda.':'2) Agora toque na <b>definição</b> que combina.')+'</p></div>')+
+  '<div class="mghead"><span>TERMO</span><span>DEFINIÇÃO</span></div><div class="mggrid">'+MGR+'</div></div>'}
  return ''}
 ACT.gstart=t=>startGame(t.dataset.g);
 
@@ -3352,7 +3396,7 @@ function setTheme(t){document.documentElement.dataset.theme=t;tryLS.set('ss_them
 ACT.theme=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');setTheme(cur==='dark'?'light':'dark')};
 ACT.more=()=>{S.more=!S.more;render()};
 ACT.tomode=t=>{if(S.priv&&S.dirty)flush();if(t.dataset.m==='admin'&&S.entry==='student'){entSetEntry('teacher');S.entTab=null}S.mode=t.dataset.m;tryLS.set('ss_mode',S.mode);S.run=null;S.game=null;S.sim=null;S.lock=false;render();window.scrollTo(0,0)};
-function reviewNote(){return S.cfg.reviewed?'':'<div class="notice">'+ic('info')+'<div><b>Conteúdo em revisão.</b> O material foi preparado como base educativa e ainda não foi marcado como revisado por um profissional qualificado. Ele não substitui o curso presencial.</div></div>'}
+function reviewNote(){return '';/*aviso removido a pedido*/'<div class="notice">'+ic('info')+'<div><b>Conteúdo em revisão.</b> O material foi preparado como base educativa e ainda não foi marcado como revisado por um profissional qualificado. Ele não substitui o curso presencial.</div></div>'}
 function studentShell(){const p=S.priv,T=myTotal(),L=lvlOf(T);let content;
  if(S.run)content=qView();else if(S.game)content=gameView();else if(S.sim)content=simView();else content=({home:vHome,mods:()=>S.p&&S.p.id?vModPlayer():vMods(),acts:vActs,games:vGames,sims:vSims,ach:vAch,rank:vRank,me:vMe})[S.view]();
  const nav=NAV.map(([v,n,i])=>'<button class="'+(S.view===v?'on':'')+'" data-act="go" data-v="'+v+'">'+ic(i)+n+'</button>').join('');
@@ -3531,7 +3575,7 @@ function vMods(){const p=S.priv;const list=S.mods.filter(m=>m.st!=='draft');
  (list.length?'<div class="modsum"><div class="bar"><i style="width:'+pct(list.filter(m=>p.mods[m.id]&&p.mods[m.id].done).length,list.length)+'%"></i></div><b>'+list.filter(m=>p.mods[m.id]&&p.mods[m.id].done).length+' de '+list.length+' concluídos</b></div>':'')+
  '<div class="grid g3">'+list.map(m=>{const ac=modAccess(m);const pc=modPct(m);const done=p.mods[m.id]&&p.mods[m.id].done;
   return '<div class="card mod '+(ac!=='open'?'lk':'')+'" data-act="mod-open" data-id="'+m.id+'" role="button" tabindex="0"><span class="num">'+(m.n||m.ord)+'</span><div class="mthumb">'+coverArt(m.id)+(ac!=='open'?'<span class="mst lk">'+ic('lock')+' Bloqueado</span>':(done?'<span class="mst ok">'+ic('check')+' Concluído</span>':(pc>0?'<span class="mst go">Em andamento</span>':'')))+'</div><div class="row" style="flex-wrap:nowrap">'+modIco(m)+'<h3>'+esc(m.title)+'</h3></div><p class="xs mut">'+esc((m.intro||'').slice(0,110))+(m.intro&&m.intro.length>110?'…':'')+'</p>'+
-  (ac==='locked'?'<span class="chip">'+ic('lock')+' Bloqueado</span>':'<div class="bar '+(done?'':'o')+'"><i style="width:'+pc+'%"></i></div><div class="row sb"><span class="xs mut">'+pc+'%</span>'+(done?'<span class="chip g">'+ic('check')+' Concluído</span>':'')+'</div>')+'</div>'}).join('')+'</div>'+(list.length?'':'<div class="card empty">'+ic('book')+'<p>Nenhum módulo publicado ainda.</p></div>')}
+  (ac!=='open'?'<div class="row sb modft"><span class="xs mut">'+(S.cfg.sequential?'Conclua o módulo anterior':'Bloqueado pelo professor')+'</span></div>':'<div class="row" style="flex-wrap:nowrap;gap:10px"><div class="bar grow '+(done?'':'o')+'"><i style="width:'+pc+'%"></i></div><b class="sm">'+pc+'%</b></div><div class="row sb modft"><span class="xs mut">'+(done?'Módulo concluído':'Toque para abrir')+'</span><button class="btn sm '+(done?'sec':'')+'" data-act="mod-open" data-id="'+m.id+'">'+(done?'Rever':(pc>0?'Continuar':'Começar'))+' '+ic('right')+'</button></div>')+'</div>'}).join('')+'</div>'+(list.length?'':'<div class="card empty">'+ic('book')+'<p>Nenhum módulo publicado ainda.</p></div>')}
 ACT['mod-open']=t=>{const m=S.mods.find(x=>x.id===t.dataset.id);if(!m)return;const ac=modAccess(m);if(ac!=='open'){toast('Este módulo está bloqueado pelo professor'+(S.cfg.sequential?' ou aguarda a conclusão do anterior':'')+'.','err');return}S.view='mods';S.p={id:m.id,page:0};S.lock=false;render();window.scrollTo(0,0)};
 function modPages(m){const secs=m.sections||[];const pub=k=>(S.acts||[]).some(a=>a.mod===m.id&&a.kind===k&&a.st==='published');
  const def=['cover'].concat(secs.map(s=>'sec:'+s.id),['ex','sum','extra','act','ass']);let keys=Array.isArray(m.flow)&&m.flow.length?m.flow.slice():def;
@@ -3582,7 +3626,7 @@ function vActs(){const p=S.priv,g=S.raw.grades[S.privKey]||{};const mods=S.mods.
   return '<div class="card col actmod"><div class="row" style="flex-wrap:nowrap;gap:12px"><span class="hexn">'+(m.n||m.ord)+'</span><div class="grow"><div class="kick">MÓDULO '+(m.n||m.ord)+'</div><h3>'+esc(m.title)+'</h3></div><span class="chip y">'+dn+'/'+as.length+'</span></div>'+as.map(a=>{const r=p.acts[a.id];let ess='';
    if(r&&r.last)Object.entries(r.last.r||{}).forEach(([q,v])=>{if(v===-1){const gg=g.es&&g.es[q];ess+=gg?'<div class="notice t" style="margin-top:6px">'+ic('check')+'<div><b>Discursiva corrigida: '+gg.s+'/'+gg.m+'</b>'+(gg.c?'<br>'+esc(gg.c):'')+'</div></div>':'<div class="notice" style="margin-top:6px">'+ic('clock')+'<div>Discursiva aguardando correção do professor.</div></div>'}});
    const as_=a.kind==='assessment';
-   return '<div class="card flat actrow"><div class="row sb" style="flex-wrap:nowrap;gap:12px"><span class="aico '+(as_?'av':'fx')+'">'+ic(as_?'clip':'flag')+'</span><div class="grow"><div class="b sm">'+esc(a.title)+'</div><div class="row" style="gap:6px"><span class="chip '+(as_?'o':'t')+'">'+(as_?'Avaliação':'Fixação')+'</span><span class="chip">'+(a.questions||[]).length+' questões</span>'+(r?'<span class="chip '+(r.best>=90?'g':'y')+'">Melhor: '+r.best+'%</span><span class="chip">'+r.n+'x</span>':'<span class="chip r">'+ic('clock')+' Pendente</span>')+'</div></div><button class="btn sm '+(r?'sec':'')+'" data-act="act-go" data-id="'+a.id+'">'+(r?'Refazer':'Fazer')+'</button></div>'+ess+'</div>'}).join('')+'</div>'}).join('');
+   return '<div class="card flat actrow"><div class="row sb" style="flex-wrap:nowrap;gap:12px"><span class="aico '+(as_?'av':'fx')+'">'+ic(as_?'clip':'target')+'</span><div class="grow"><div class="b sm">'+esc(a.title)+'</div><div class="row" style="gap:6px"><span class="chip '+(as_?'o':'t')+'">'+(as_?'Avaliação':'Fixação')+'</span><span class="chip">'+(a.questions||[]).length+' questões</span>'+(r?'<span class="chip '+(r.best>=90?'g':'y')+'">Melhor: '+r.best+'%</span><span class="chip">'+r.n+'x</span>':'<span class="chip r">'+ic('clock')+' Pendente</span>')+'</div></div><button class="btn sm '+(r?'sec':'')+'" data-act="act-go" data-id="'+a.id+'">'+(r?'Refazer':'Fazer')+'</button></div>'+ess+'</div>'}).join('')+'</div>'}).join('');
  return '<div><h1>Atividades</h1><p class="mut">Fixação e avaliações dos módulos liberados. Questões objetivas são corrigidas na hora.</p></div>'+(blocks?'<div class="astats">'+stat(nP,'pendentes','r')+stat(nD,'feitas','g')+stat(nD?Math.round(sm/nD)+'%':'—','média','y')+'</div>':'')+(blocks||'<div class="card empty">'+ic('clip')+'<p>Nenhuma atividade disponível. Abra um módulo liberado.</p></div>')}
 
 /* ---------- Minigames ---------- */
@@ -3640,8 +3684,8 @@ function simView0(){const Z=S.sim,s=simFind(Z.id);if(!s)return '<div class="card
 
 /* ---------- Conquistas ---------- */
 function vAch(){const p=S.priv,st=statsOf(p);const on=S.ach.filter(a=>a.st!=='off');const un=on.filter(a=>p.ach[a.id]).length;
- return '<div><h1>Conquistas</h1><p class="mut">'+un+' de '+on.length+' desbloqueadas. Algumas liberam itens para o seu avatar.</p></div><div class="card achsum"><div class="ring" style="--p:'+pct(un,on.length)+'"><b>'+un+'</b></div><div class="grow"><div class="kick">SUA COLEÇÃO</div><div class="big">'+un+' DE '+on.length+' MEDALHAS</div></div></div><div class="sw achf">'+[['all','Todas'],['got','Conquistadas'],['lk','Bloqueadas']].map(([k,n])=>'<button class="'+((S.achF||'all')===k?'on':'')+'" data-act="ach-f" data-k="'+k+'">'+n+'</button>').join('')+'</div>'+
- CATS.map(c=>{const l=on.filter(a=>a.cat===c&&((S.achF||'all')==='all'||((S.achF==='got')===!!p.ach[a.id])));if(!l.length)return'';return '<div class="col"><div class="row"><div class="ico p" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center">'+ic(CATICON[c])+'</div><h2>'+c+'</h2></div><div class="grid g2">'+l.map(a=>{const got=p.ach[a.id];const cur=a.type==='mod'?(p.mods[a.ref]&&p.mods[a.ref].done?1:0):(st[a.type]||0);const v=+a.value||1;
+ return '<div><h1>Conquistas</h1><p class="mut">'+un+' de '+on.length+' desbloqueadas. Algumas liberam itens para o seu avatar.</p></div><div class="card achsum"><div class="ring" style="--p:'+pct(un,on.length)+'"><b>'+un+'</b></div><div class="grow"><div class="kick">SUA COLEÇÃO</div><div class="big">'+un+' DE '+on.length+' MEDALHAS</div>'+(on.find(a=>!p.ach[a.id])?'<div class="xs mut" style="margin-top:4px">Próxima: '+esc(on.find(a=>!p.ach[a.id]).name)+' — '+esc(on.find(a=>!p.ach[a.id]).desc)+'</div>':'')+'</div></div><div class="sw achf">'+[['all','Todas'],['got','Conquistadas'],['lk','Bloqueadas']].map(([k,n])=>'<button class="'+((S.achF||'all')===k?'on':'')+'" data-act="ach-f" data-k="'+k+'">'+n+'</button>').join('')+'</div>'+
+ CATS.map(c=>{const l=on.filter(a=>a.cat===c&&((S.achF||'all')==='all'||((S.achF==='got')===!!p.ach[a.id])));if(!l.length)return'';return '<div class="col"><div class="row"><div class="ico p" style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center">'+ic(CATICON[c])+'</div><h2>'+c+'</h2></div><div class="grid g2 achg">'+l.map(a=>{const got=p.ach[a.id];const cur=a.type==='mod'?(p.mods[a.ref]&&p.mods[a.ref].done?1:0):(st[a.type]||0);const v=+a.value||1;
   return '<div class="card ach '+(got?'':'lk')+'"><div class="medal">'+medalSvg(a.icon||'medal',a.cat,!got)+'</div><div class="grow col" style="gap:4px"><div class="b">'+esc(a.name)+'</div><div class="xs mut">'+esc(a.desc)+'</div>'+(got?'<span class="chip p">Desbloqueada em '+fdate(got)+'</span>':'<div class="bar p"><i style="width:'+Math.min(100,pct(cur,v))+'%"></i></div><div class="xs mut">'+Math.min(cur,v)+' / '+v+'</div>')+'<div class="row" style="gap:6px"><span class="chip y">+'+S.cfg.pts.ach+' pts</span>'+achRews(a).map(k=>'<span class="chip p">'+ic('user')+' '+rewardName(k)+'</span>').join('')+'</div></div></div>'}).join('')+'</div></div>'}).join('')}
 ACT['ach-f']=t=>{S.achF=t.dataset.k;render()};
 function rewardName(r){const it=itemByKey(r);return it?it.n:r}
@@ -3661,8 +3705,8 @@ ACT['rk-per']=t=>{S.p={per:t.dataset.k};render()};
 function vMe(){const p=S.priv,tab=S.p.tab||'res';const T=myTotal(),L=lvlOf(T);
  const tabs=[['res','Resumo'],['av','Avatar'],['inv','Inventário'],['hist','Histórico'],['conta','Conta']].map(([k,n])=>'<button class="'+(tab===k?'on':'')+'" data-act="me-tab" data-k="'+k+'">'+n+'</button>').join('');let b='';
  if(tab==='res'){const cr=criteria(p),g=S.raw.grades[S.privKey]||{};const pres=(g.pres||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];const simsR=Object.entries(p.sims).filter(([i,r])=>r.n>0);
-  b='<div class="grid g2"><div class="card col"><h3>Meus números</h3><div class="grid g2 nums"><div class="n1">'+ic('star')+'<b>'+T+'</b><div>pontos</div></div><div class="n2">'+ic('bolt')+'<b>'+L.L+'</b><div>nível · '+L.name+'</div></div><div class="n3">'+ic('medal')+'<b>'+Object.keys(p.ach).length+'</b><div>conquistas</div></div><div class="n4">'+ic('book')+'<b>'+cr.done+'/'+cr.total+'</b><div>módulos concluídos</div></div></div></div>'+
-  '<div class="card col"><h3>Critérios de conclusão</h3><div class="gauges">'+critGauge('Conquistas e objetivos',cr.c1,cr.ok1,'meta '+S.cfg.crit1+'%')+critGauge('Desempenho nas avaliações',cr.c2,cr.ok2,'meta '+S.cfg.crit2+'%')+'</div>'+critBars(cr)+'</div></div>'+'<div class="card col"><h3>Trilha de níveis</h3><p class="sm mut" style="margin:0">20 níveis. O título muda a cada 2 níveis; o nível 20 é <b>SOCORRISTA PREMIUM</b>.</p><div class="col" style="gap:6px">'+lvlTable().map((x,i)=>'<div class="row sb lvr '+(L.L===i+1?'cur':(L.L>i+1?'done':''))+'"><span class="lvd">'+(L.L>i+1?ic('check'):(i+1))+'</span><span class="grow"><b>Nível '+(i+1)+'</b> · '+esc(lvlTitle(i+1))+(L.L===i+1?' <span class="chip p">você está aqui</span>':'')+((levelRew()[i+1]||[]).length?'<br><span class="xs">'+ic('user')+' Recompensa: '+levelRew()[i+1].map(k=>esc(rewardName(k))).join(', ')+'</span>':'')+'</span><span class="xs mut">'+x+' pts</span></div>').join('')+'</div></div>'+
+  b='<div class="grid g2"><div class="col plain"><div class="sect">MEUS NÚMEROS</div><div class="grid g2 nums"><div class="n1">'+ic('star')+'<b>'+T+'</b><div>pontos</div></div><div class="n2">'+ic('bolt')+'<b>'+L.L+'</b><div>nível · '+L.name+'</div></div><div class="n3">'+ic('medal')+'<b>'+Object.keys(p.ach).length+'</b><div>conquistas</div></div><div class="n4">'+ic('book')+'<b>'+cr.done+'/'+cr.total+'</b><div>módulos concluídos</div></div></div></div>'+
+  '<div class="card col"><h3>Critérios de conclusão</h3><div class="gauges">'+critGauge('Conquistas e objetivos',cr.c1,cr.ok1,'meta '+S.cfg.crit1+'%')+critGauge('Desempenho nas avaliações',cr.c2,cr.ok2,'meta '+S.cfg.crit2+'%')+'</div>'+critBars(cr)+'</div></div>'+'<div class="card col"><div class="row sb"><h3>Trilha de patentes</h3><span class="chip">20 níveis</span></div><p class="sm mut" style="margin:0">20 níveis. O título muda a cada 2 níveis; o nível 20 é <b>SOCORRISTA PREMIUM</b>.</p><div class="col" style="gap:6px">'+lvlTable().map((x,i)=>'<div class="row sb lvr '+(L.L===i+1?'cur':(L.L>i+1?'done':''))+'"><span class="lvd">'+(L.L>i+1?ic('check'):(i+1))+'</span><span class="grow"><b>Nível '+(i+1)+'</b> · '+esc(lvlTitle(i+1))+(L.L===i+1?' <span class="chip p">você está aqui</span>':'')+((levelRew()[i+1]||[]).length?'<br><span class="xs">'+ic('user')+' Recompensa: '+levelRew()[i+1].map(k=>esc(rewardName(k))).join(', ')+'</span>':'')+'</span><span class="xs mut">'+x+' pts</span></div>').join('')+'</div></div>'+
   '<div class="card col"><h3>Avaliação presencial</h3>'+(pres?'<div class="row"><span class="chip '+(pres.res==='Aprovado'?'g':'y')+'">'+esc(pres.res)+'</span><span class="sm">'+fdate(pres.date)+' · avaliador(a) '+esc(pres.who||'—')+'</span></div>'+(pres.obs?'<p class="sm mut" style="margin:0">'+esc(pres.obs)+'</p>':''):'<p class="mut sm" style="margin:0">Ainda sem registro. Ela é feita pessoalmente por um profissional qualificado e não depende das notas digitais.</p>')+'</div>'+
   '<div class="card col"><h3>Desempenho nas simulações</h3>'+(simsR.length?simsR.map(([i,r])=>{const s=S.sims.find(x=>x.id===i);return '<div class="row sb"><span class="sm">'+esc(s?s.title:i)+'</span><span class="chip '+(r.best>=90?'g':r.best>=60?'y':'r')+'">Melhor '+r.best+'% · '+r.n+'x</span></div>'}).join(''):'<p class="mut sm" style="margin:0">Você ainda não fez simulações.</p>')+'</div>'}
  else if(tab==='av'){const A=normAv(Object.assign({},S.avDraft||p.av));const own=k=>ownsItem(p,k);const view=S.avView||'bust';
@@ -3692,7 +3736,7 @@ function vMe(){const p=S.priv,tab=S.p.tab||'res';const T=myTotal(),L=lvlOf(T);
  else if(tab==='hist'){b='<div class="grid g2"><div class="card col"><h3>Histórico de atividades</h3>'+(p.hist.length?p.hist.slice(0,40).map(h=>'<div class="row sb" style="flex-wrap:nowrap"><div class="grow"><div class="sm">'+esc(h.x)+'</div><div class="xs mut">'+fdt(h.t)+'</div></div><span class="chip p">+'+h.p+'</span></div>').join(''):'<p class="mut sm">Sem atividades ainda.</p>')+'</div><div class="card col"><h3>Resultados das atividades</h3>'+(Object.keys(p.acts).length?Object.entries(p.acts).map(([i,r])=>{const a=S.acts.find(x=>x.id===i);return '<div class="row sb"><span class="sm">'+esc(a?a.title:i)+'</span><span class="chip '+(r.best>=90?'g':r.best>=60?'y':'r')+'">'+r.best+'% · '+r.n+'x</span></div>'}).join(''):'<p class="mut sm">Nenhuma atividade feita.</p>')+'</div></div>'}
  else{b='<div class="card col"><h3>Meus dados</h3>'+(window.FBX&&FBX.ok&&!S.local?FBX.loginNote():'')+'<label class="f">Apelido público<input type="text" id="me-nick" maxlength="16" value="'+esc(p.nick)+'"></label><label class="f">Nome completo <span class="h">Visível apenas para professores.</span><input type="text" id="me-full" maxlength="60" value="'+esc(p.full||'')+'"></label><button class="btn" data-act="me-save">'+ic('save')+' Salvar dados</button></div>'+
   pwCard('student')+'<div class="card col"><h3>Sair da conta</h3><p class="sm mut" style="margin:0">Encerra a sessão e volta à tela inicial. Sua conta e seu progresso continuam guardados. Para entrar de novo você informa nome e senha.</p><button class="btn sec" data-act="'+(window.FBX&&FBX.ok&&!S.local?'fb-out':'ent-out')+'">'+ic('logout')+' Sair da conta</button></div>'+'<div class="card col" style="border:2px solid var(--red)"><h3 style="color:var(--red)">Excluir minha conta</h3><p class="sm mut" style="margin:0">Remove <b>seu perfil, progresso, pontos, conquistas, avatar e posição no ranking</b> desta plataforma. Não dá para desfazer. Registros feitos por professores (correção de discursivas e avaliação presencial) ficam com eles; peça a um professor para removê-los se quiser. Seu login (nome de usuário e senha) não é afetado; você pode criar um perfil novo depois.</p><button class="btn danger" data-act="del-me">'+ic('trash')+' Excluir minha conta</button></div>'}
- return '<div class="hero" style="padding:14px"><div class="av" style="width:72px">'+avatarSvg(p.av)+'</div><div class="grow"><h1 style="font-size:1.3rem">'+esc(p.nick)+'</h1><span class="chip y">Nível '+L.L+' · '+L.name+'</span></div></div><div class="atabs">'+tabs+'</div>'+b}
+ return '<div class="hero" style="padding:14px"><div class="av" style="width:72px">'+avatarSvg(p.av)+'</div><div class="grow"><h1 style="font-size:1.3rem">'+esc(p.nick)+'</h1><span class="chip y">Nível '+L.L+' · '+L.name+'</span><div class="xs bat">12º Batalhão</div></div></div><div class="atabs">'+tabs+'</div>'+b}
 ACT['me-tab']=t=>{S.p={tab:t.dataset.k};S.avDraft=null;render()};
 
 /* ===== Etapa C: Inventário ===== */
@@ -4978,7 +5022,7 @@ ACT['fb-rec-del']=guard(async t=>{try{await FBX.delRec(t.dataset.u);toast('Feito
 {const _pc=ACT['pc-save'];ACT['pc-save']=t=>fbOn()?guard(async()=>{try{await FBX.changePw(val('pc-cur'),val('pc-new'),val('pc-new2'));['pc-cur','pc-new','pc-new2'].forEach(i=>{const e=$('#'+i);if(e)e.value=''});toast('Senha alterada.','ok')}catch(e){fbErr(e)}})(t):_pc(t)}
 {const _p=pwCard;pwCard=function(r){return fbOn()?FBX.pwCard():_p(r)}}
 /* pontos de estudo autodeclarados: aviso nas telas que os mostram */
-[['vRank',false],['vHome',false],['aRank',true],['aStu',true],['aOv',true],['aRep',true]].forEach(([n,adm])=>{try{const f=eval(n);if(typeof f!=='function')return;const w=function(){const h=f.apply(this,arguments);return fbOn()?h+FBX.autoNote(adm):h};eval(n+'=w')}catch(e){console.error('nota autodeclarada',n,e)}});
+[['aRank',true],['aStu',true],['aOv',true],['aRep',true]].forEach(([n,adm])=>{try{const f=eval(n);if(typeof f!=='function')return;const w=function(){const h=f.apply(this,arguments);return fbOn()?h+FBX.autoNote(adm):h};eval(n+'=w')}catch(e){console.error('nota autodeclarada',n,e)}});
 
 (function(){try{const t=tryLS.get('ss_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
  window.addEventListener('error',e=>{console.error(e.error||e.message)});
