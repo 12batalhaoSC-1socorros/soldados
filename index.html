@@ -746,6 +746,36 @@ input,select,textarea{border-radius:14px}
 .hrow2{background:var(--bg2);border-radius:14px;padding:8px 10px}
 .hico{width:34px!important;height:34px!important;border-radius:11px!important;background:#B8861A!important}
 .hico .ic{width:18px!important;height:18px!important}
+/* ===== NOTIFICAÇÕES ===== */
+[hidden]{display:none!important}
+.bellbtn{position:relative;width:42px;height:42px;border-radius:14px;border:0;background:var(--card);color:var(--gold,#FFC83D);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.28);cursor:pointer;flex:none}
+.bellbtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.bellbtn .ic{width:22px;height:22px}
+.bellbtn .bdg{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#D32F2F;color:#fff;font:800 11px Nunito,system-ui;display:grid;place-items:center;padding:0 4px;border:2px solid var(--bg,#1E2B1F)}
+@media(max-width:480px){.topbar .ptsx{display:none}}
+.ntban{display:flex;align-items:center;gap:10px;width:100%;border:0;border-radius:16px;background:#1B3A78;color:#CFE0FF;font:800 13px Nunito,system-ui;padding:12px 14px;box-shadow:0 4px 0 #122B5B;margin-bottom:6px;text-align:left;cursor:pointer}
+.ntban .ic{width:20px;height:20px}
+.ntday{display:flex;align-items:center;gap:10px;margin-top:6px}
+.ntday span{font-family:'Black Ops One',system-ui;font-size:13px;letter-spacing:.12em;color:var(--gold,#FFC83D)}
+.ntday i{flex:1;height:2px;border-radius:2px;background:var(--card)}
+.ntcard{background:var(--card);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.25);margin-bottom:5px}
+.ntcard.fresh{border:2px solid var(--gold,#FFC83D)}
+.ntav{width:38px;height:38px;border-radius:50%;background:#357D32;color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.nth{font-weight:800;font-size:13px;opacity:.8}
+.ntdot{width:10px;height:10px;border-radius:50%;background:#D32F2F;flex:none}
+.ntt{font-weight:800;font-size:1rem;line-height:1.25;overflow-wrap:anywhere}
+.ntx{font-weight:600;line-height:1.45;opacity:.92;white-space:pre-wrap;overflow-wrap:anywhere}
+.ntcard .chip .ic{width:13px;height:13px}
+.ntseg{display:flex;gap:10px}
+.ntseg button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:12px 8px;font:800 14px Nunito,system-ui;background:var(--bg2,#2A3B2B);color:var(--sage,#B9C4A7);cursor:pointer}
+.ntseg button.on{background:#FFC83D;color:#1E2B1F;box-shadow:0 4px 0 #B8861A}
+.ntseg .ic{width:18px;height:18px}
+.nstu{display:flex;align-items:center;gap:10px;border:2px solid transparent;border-radius:14px;padding:10px 12px;background:var(--bg2,#2A3B2B);color:inherit;text-align:left;cursor:pointer;font:inherit}
+.nstu.on{border-color:#FFC83D}
+.nck{width:24px;height:24px;border-radius:50%;border:2px solid var(--sage,#B9C4A7);display:grid;place-items:center;flex:none}
+.nstu.on .nck{background:#357D32;border-color:#357D32;color:#fff}
+.nck .ic{width:14px;height:14px}
+.chip.b{background:#1B3A78;color:#CFE0FF}
 </style>
 <div id="root"></div><div id="toasts" class="toasts" aria-live="polite"></div><div id="modal"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -2554,6 +2584,8 @@ async function boot(){clearInterval(S.mrIv);S.mrIv=null;S.mrOn=false;setMascot()
  const need=COLLS_ALL;let t=setTimeout(()=>{if(!S.ready){S.ready=true;S.slow=true;render()}},9000);
  need.forEach(c=>{S.subs.push(DB.listen(c,(m,err)=>{if(err&&!S.errShown){S.errShown=1;toast('Falha ao ler dados ('+c+'): '+(err.code||err.message),'err')}
   if(c==='cfg'){S.raw.cfg=m}else S.raw[c]=m;S.loadedSet[c]=true;rebuild();if(c==='grades'||c==='priv'){try{mrRewSync()}catch(e){console.error(e)}}if(!S.ready&&need.every(k=>S.loadedSet[k])){S.ready=true;clearTimeout(t);S.slow=false;initView();render()}else if(S.ready)softRender()}))});
+ S.ntA={};S.ntB={};S.raw.notif={};const ntMerge=()=>{S.raw.notif=Object.assign({},S.ntA,S.ntB);softRender()};
+ if(S.canEdit){S.subs.push(DB.listen('notificacoes',m=>{S.ntA=m;ntMerge()}))}else{S.subs.push(DB.listen('notificacoes',m=>{S.ntA=m;ntMerge()},{where:['pu','==','todos']}));S.subs.push(DB.listen('notificacoes',m=>{S.ntB=m;ntMerge()},{where:['pu','==',S.uid]}))}
  if(S.canEdit){S.qzLoaded=false;S.subs.push(DB.listen('data/users/'+S.uid,m=>{S.raw.qz=m;S.qzLoaded=true;softRender()}));S.subs.push(DB.listen('teachers',m=>{S.raw.teachers=m;softRender()}));S.pwLoaded=true}}
 function initView(){S.view='home';S.aview='ov';mrBoot()}
 
@@ -2650,7 +2682,7 @@ ACT.luser=t=>{if(S.priv)flush();S.forceLocal=true;tryLS.set('ss_luid',t.dataset.
 ACT.lreset=()=>confirmBox('Apagar dados locais?','Remove todos os dados do modo local deste navegador.','lreset2',{},'Apagar');
 ACT.lreset2=()=>{DB.L={};DB.save();closeModal();S.priv=null;boot()};
 ACT.go=t=>go(t.dataset.v,t.dataset.p?JSON.parse(t.dataset.p):{});
-function go(v,p){if(v==='ach'&&S.priv)try{tryLS.set('ach_seen',String(Object.keys(S.priv.ach||{}).length))}catch(e){}S.view=v;S.p=p||{};S.lock=false;S.more=false;S.run=null;if(v!=='sims')S.sim=null;S.game=null;render();window.scrollTo(0,0)}
+function go(v,p){if(v==='notif')try{ntOpen()}catch(e){console.error(e)}if(v==='ach'&&S.priv)try{tryLS.set('ach_seen',String(Object.keys(S.priv.ach||{}).length))}catch(e){}S.view=v;S.p=p||{};S.lock=false;S.more=false;S.run=null;if(v!=='sims')S.sim=null;S.game=null;render();window.scrollTo(0,0)}
 function ago(v,p){S.aview=v;S.ap=p||{};S.lock=false;render();window.scrollTo(0,0)}
 ACT.ago=t=>ago(t.dataset.v,t.dataset.p?JSON.parse(t.dataset.p):{});
 
@@ -2689,6 +2721,9 @@ function pwUnlocked(){if(S.isOwner)return true;const d=pwDoc();if(!d)return fals
 
 /* ===== ÍCONES (traço, 24x24) ===== */
 const IC={
+bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 21h4"/>',
+send:'<path d="M3 11l18-8-8 18-2-8z"/>',
+mega:'<path d="M3 10v4h3l8 4V6L6 10z"/><path d="M17 9a4 4 0 010 6"/>',
 target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
 music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
 home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
@@ -3417,7 +3452,7 @@ chSrr('ch-tpl',(D,t)=>{D.challenges=(D.challenges||[]).concat(CH_TPL[t.dataset.t
 function simFind(id){return id==='__test'&&S.testSim?S.testSim:S.sims.find(x=>x.id===id)}
 
 /* ===================== ÁREA DO ESTUDANTE ===================== */
-const NAV=[['home','Início','home'],['mods','Módulos','book'],['acts','Atividades','clip'],['games','Minigames','game'],['sims','Simulações','compass'],['ach','Conquistas','medal'],['rank','Ranking','trophy'],['me','Meu perfil','user']];
+const NAV=[['home','Início','home'],['mods','Módulos','book'],['acts','Atividades','clip'],['games','Minigames','game'],['sims','Simulações','compass'],['ach','Conquistas','medal'],['rank','Ranking','trophy'],['notif','Notificações','bell'],['me','Meu perfil','user']];
 const NAVB=['home','mods','games','rank'];
 const PRESETS=[{skin:1,hair:'short',hairColor:'brown',outfit:'navy',acc:'none',bg:0},{skin:3,hair:'curly',hairColor:'black',outfit:'teal',acc:'none',bg:1},{skin:0,hair:'long',hairColor:'blond',outfit:'orange',acc:'none',bg:2},{skin:4,hair:'afro',hairColor:'black',outfit:'purple',acc:'none',bg:3},{skin:2,hair:'pony',hairColor:'auburn',outfit:'green',acc:'none',bg:4},{skin:5,hair:'buzz',hairColor:'black',outfit:'navy',acc:'cap',bg:5}];
 const sumKeys=(o,f)=>Object.entries(o||{}).reduce((a,[k,v])=>f(k)?a+(+v||0):a,0);
@@ -3438,12 +3473,12 @@ ACT.more=()=>{S.more=!S.more;render()};
 ACT.tomode=t=>{if(S.priv&&S.dirty)flush();if(t.dataset.m==='admin'&&S.entry==='student'){entSetEntry('teacher');S.entTab=null}S.mode=t.dataset.m;tryLS.set('ss_mode',S.mode);S.run=null;S.game=null;S.sim=null;S.lock=false;render();window.scrollTo(0,0)};
 function reviewNote(){return '';/*aviso removido a pedido*/'<div class="notice">'+ic('info')+'<div><b>Conteúdo em revisão.</b> O material foi preparado como base educativa e ainda não foi marcado como revisado por um profissional qualificado. Ele não substitui o curso presencial.</div></div>'}
 function studentShell(){const p=S.priv,T=myTotal(),L=lvlOf(T);let content;
- if(S.run)content=qView();else if(S.game)content=gameView();else if(S.sim)content=simView();else content=({home:vHome,mods:()=>S.p&&S.p.id?vModPlayer():vMods(),acts:vActs,games:vGames,sims:vSims,ach:vAch,rank:vRank,me:vMe})[S.view]();
+ if(S.run)content=qView();else if(S.game)content=gameView();else if(S.sim)content=simView();else content=({home:vHome,mods:()=>S.p&&S.p.id?vModPlayer():vMods(),acts:vActs,games:vGames,sims:vSims,ach:vAch,rank:vRank,notif:vNotif,me:vMe})[S.view]();
  const nav=NAV.map(([v,n,i])=>'<button class="'+(S.view===v?'on':'')+'" data-act="go" data-v="'+v+'">'+ic(i)+n+'</button>').join('');
- const nb=NAV.filter(x=>NAVB.includes(x[0])).map(([v,n,i])=>'<button class="'+(S.view===v&&!S.more?'on':'')+'" data-act="go" data-v="'+v+'">'+ic(i)+n+'</button>').join('')+'<button class="'+(S.more||['acts','ach','rank','me'].includes(S.view)?'on':'')+'" data-act="more">'+ic('more')+'Mais</button>';
+ const nb=NAV.filter(x=>NAVB.includes(x[0])).map(([v,n,i])=>'<button class="'+(S.view===v&&!S.more?'on':'')+'" data-act="go" data-v="'+v+'">'+ic(i)+n+'</button>').join('')+'<button class="'+(S.more||['acts','ach','rank','notif','me'].includes(S.view)?'on':'')+'" data-act="more">'+ic('more')+'Mais</button>';
  const sheet=S.more?'<div class="more" data-act="more"><div class="sheet" data-act="nop">'+NAV.filter(x=>!NAVB.includes(x[0])).map(([v,n,i])=>'<button class="btn sec" data-act="go" data-v="'+v+'">'+ic(i)+n+'</button>').join('')+'<button class="btn sec" data-act="theme">'+ic('sun')+'Tema claro/escuro</button>'+'</div></div>':'';
  return '<div class="app"><aside class="side"><div class="brand"><div class="logo">'+logoSvg()+'</div><div>Soldados Socorristas<small>12º BATALHÃO</small></div></div>'+nav+'<div class="sp"></div><button data-act="theme">'+ic('sun')+'Tema claro/escuro</button>'+'</aside>'+
- '<main class="main"><div class="wrap" style="gap:0"><div class="topbar"><div class="brand"><div class="logo">'+logoSvg()+'</div><div>Soldados Socorristas<small>12º BATALHÃO</small></div></div><div class="row" style="gap:8px"><span class="chip p">'+ic('star')+' Nv '+L.L+' · '+T+' pts</span></div></div>'+
+ '<main class="main"><div class="wrap" style="gap:0"><div class="topbar"><div class="brand"><div class="logo">'+logoSvg()+'</div><div>Soldados Socorristas<small>12º BATALHÃO</small></div></div><div class="row" style="gap:8px">'+ntBell()+'<span class="chip p">'+ic('star')+' Nv '+L.L+'<span class="ptsx"> · '+T+' pts</span></span></div></div>'+
  (S.canWrite?'':'<div class="notice r" style="margin-bottom:12px">'+ic('lock')+'<div><b>Seu acesso é somente leitura.</b> Seu progresso não será salvo. Peça ao professor para liberar a permissão de colaborador para você.</div></div>')+
  (S.saveErr?'<div class="notice r" style="margin-bottom:12px">'+ic('alert')+'<div>Falha ao salvar o progresso. Verifique sua conexão e permissão.</div></div>':'')+
  '<div class="col" style="gap:18px">'+content+'</div></div></main><nav class="nav-b" aria-label="Menu">'+nb+'</nav>'+sheet+'</div>'}
@@ -3534,7 +3569,7 @@ function vHome(){const p=S.priv,T=myTotal(),L=lvlOf(T),cr=criteria(p);
  '<div class="phead"><div class="pav">'+avatarSvg(p.av)+'<span class="lvbadge">'+levelBadge(L.L)+'</span></div><div class="pin"><span class="psal">'+greet().replace(',','')+', SOLDADO</span><h1>'+esc(p.nick)+'</h1></div><span class="chip p ppts">'+ic('star')+' '+T+'</span></div>'+
  '<div class="rcard"><div class="rtop"><span class="rico"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 8l7 5 7-5M5 14l7 5 7-5"/></svg></span><div class="rtx"><span class="rl">SUA PATENTE · NÍVEL '+L.L+'</span><b class="rn">'+esc(L.name)+'</b></div><div class="rchips">'+(st.streak?'<span class="fchip" title="'+st.streak+' dia(s) seguidos" aria-label="Ofensiva: '+st.streak+' dia(s) seguidos">'+ic('flame')+'<b>'+st.streak+'</b></span>':'')+'<button class="medalbtn" data-act="go" data-v="ach" aria-label="Conquistas">'+ic('medal')+'<b>'+_na+'</b>'+(_na>_seen?'<i class="dot"></i>':'')+'</button></div></div>'+
  '<div class="bar"><i style="width:'+Math.round(L.pr*100)+'%"></i></div><div class="rfoot"><span>'+T+' pontos</span><span>'+(L.max?'Patente máxima alcançada!':'faltam '+(L.nxt-T)+' para '+esc(nextN))+'</span></div></div>'+
- '<div class="sect">PARA ONDE VAMOS?</div>'+
+ ntBanner()+'<div class="sect">PARA ONDE VAMOS?</div>'+
  '<div class="gtiles">'+tile('t-g','mods','book','Módulos',cr.done+'/'+cr.total+' concluídos')+tile('t-b','games','game','Minigames','Treine e revise')+tile('t-y','sims','compass','Simulações',st.sims+'/'+nsim+' feitas')+tile('t-d','rank','trophy','Ranking','Veja a turma')+'</div>'+
  '<div class="sect">CONTINUE DE ONDE PAROU</div>'+
  '<div class="grid g2"><div class="card col"><div class="row sb"><h3>Módulo atual</h3>'+(cur?'<span class="chip t">Módulo '+(cur.n||cur.ord)+'</span>':'')+'</div>'+
@@ -3542,11 +3577,65 @@ function vHome(){const p=S.priv,T=myTotal(),L=lvlOf(T),cr=criteria(p);
  '<div class="empty">'+ic('check')+'<p>'+(pm.length?'Você concluiu todos os módulos liberados! Revise nos minigames.':'Nenhum módulo liberado ainda. Aguarde o professor.')+'</p></div>')+'</div>'+
  '<div class="card col"><h3>Atividades pendentes</h3>'+(pend.length?pend.map(a=>{const as_=a.kind==='assessment';return '<div class="card flat actrow"><div class="row sb" style="flex-wrap:nowrap;gap:12px"><span class="aico '+(as_?'av':'fx')+'">'+ic(as_?'clip':'target')+'</span><div class="grow"><div class="b sm">'+esc(a.title)+'</div><span class="chip '+(as_?'o':'t')+'">'+(as_?'Avaliação':'Fixação')+'</span></div><button class="btn sm" data-act="act-go" data-id="'+a.id+'">Fazer</button></div></div>'}).join(''):'<p class="mut sm">Nada pendente por aqui.</p>')+(essPend?'<div class="notice t">'+ic('clock')+'<div>'+essPend+' resposta(s) discursiva(s) aguardando correção.</div></div>':'')+'</div></div>'+
  '<div class="card col"><h3>Caminho de conclusão</h3><div class="gauges">'+critGauge('Conquistas e objetivos',cr.c1,cr.ok1,'meta '+S.cfg.crit1+'%')+critGauge('Desempenho nas avaliações',cr.c2,cr.ok2,'meta '+S.cfg.crit2+'%')+'</div>'+critBars(cr)+'<p class="xs mut">A aprovação digital não certifica competência prática. A avaliação presencial é feita por profissional qualificado.</p></div>'}
+/* ===== NOTIFICAÇÕES ===== */
+const NT_M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function ntDay(t){const d=new Date(t),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);const k=x=>x.getFullYear()*400+x.getMonth()*32+x.getDate();
+ if(k(d)===k(n))return 'HOJE';if(k(d)===k(y))return 'ONTEM';return d.getDate()+' DE '+NT_M[d.getMonth()].toUpperCase()+(d.getFullYear()!==n.getFullYear()?' DE '+d.getFullYear():'')}
+function ntHour(t){const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function ntAll(){return Object.entries(S.raw.notif||{}).map(([id,n])=>Object.assign({},n,{id})).filter(n=>n&&typeof n.titulo==='string'&&typeof n.em==='number')}
+function ntMine(){const k=S.privKey;return ntAll().filter(n=>n.para==='todos'||n.para===k).sort((a,b)=>b.em-a.em)}
+function ntUnread(){const p=S.priv;if(!p)return 0;const s=p.nseen||0;return ntMine().filter(n=>n.em>s).length}
+function ntOpen(){const p=S.priv;if(!p)return;S.ntPrev=p.nseen||0;S.ntF='all';const m=ntMine();const mx=m.length?m[0].em:0;if(mx>(p.nseen||0)){p.nseen=mx;try{persist()}catch(e){}}}
+function ntBell(){const n=ntUnread();return '<button class="bellbtn" data-act="go" data-v="notif" aria-label="Notificações'+(n?': '+n+' nova'+(n>1?'s':''):'')+'">'+ic('bell')+(n?'<span class="bdg">'+(n>9?'9+':n)+'</span>':'')+'</button>'}
+function ntBanner(){const n=ntUnread();return n?'<button class="ntban" data-act="go" data-v="notif">'+ic('bell')+'<span class="grow">Você tem '+n+' notificaç'+(n>1?'ões novas':'ão nova')+'</span>'+ic('right')+'</button>':''}
+function ntCard(n,fresh){const who=n.nick||'Professor';return '<div class="ntcard'+(fresh?' fresh':'')+'"><div class="row" style="gap:10px;flex-wrap:nowrap;align-items:center"><span class="ntav">'+esc(who.charAt(0).toUpperCase())+'</span><div class="grow" style="min-width:0"><div class="b sm">'+esc(who)+'</div><div class="xs mut">'+(n.papel==='adm'?'Administração':'Professor')+'</div></div><span class="nth">'+ntHour(n.em)+'</span>'+(fresh?'<span class="ntdot" aria-label="Não lida"></span>':'')+'</div><div class="ntt">'+esc(n.titulo)+'</div><div class="ntx">'+esc(n.texto||'')+'</div><div class="row"><span class="chip '+(n.para==='todos'?'b':'y')+'">'+ic(n.para==='todos'?'mega':'bell')+(n.para==='todos'?' Para toda a turma':' Só para você')+'</span></div></div>'}
+function vNotif(){const prev=S.ntPrev!=null?S.ntPrev:((S.priv&&S.priv.nseen)||0),f=S.ntF||'all';let L=ntMine();
+ const nu=L.filter(n=>n.em>prev).length,nm=L.filter(n=>n.para!=='todos').length;
+ if(f==='new')L=L.filter(n=>n.em>prev);else if(f==='me')L=L.filter(n=>n.para!=='todos');
+ const ch=(k,t)=>'<button class="'+(f===k?'on':'')+'" data-act="nt-f" data-k="'+k+'">'+t+'</button>';
+ let h='<div><h1>Notificações</h1><p class="mut" style="margin:4px 0 0">Avisos dos seus comandantes, do mais novo ao mais antigo.</p></div><div class="atabs">'+ch('all','Todas')+ch('new','Não lidas'+(nu?' · '+nu:''))+ch('me','Só para mim'+(nm?' · '+nm:''))+'</div>';
+ if(!L.length)return h+'<div class="empty">'+ic('bell')+'<p>'+(f==='all'?'Nenhuma notificação por enquanto. Quando um comandante enviar um aviso, ele aparece aqui.':'Nada nesta aba.')+'</p></div>';
+ let last='';L.forEach(n=>{const d=ntDay(n.em);if(d!==last){h+='<div class="ntday"><span>'+d+'</span><i></i></div>';last=d}h+=ntCard(n,n.em>prev)});
+ return h+'<p class="tc mut xs">Fim das notificações</p>'}
+ACT['nt-f']=t=>{S.ntF=t.dataset.k;render()};
+/* --- envio (professor/administrador) --- */
+const ntD=()=>S.ntDraft=S.ntDraft||{to:'all',sel:'',q:'',title:'',text:''};
+function aNotif(){const D=ntD(),st=students().sort((a,b)=>String(a.nick).localeCompare(String(b.nick),'pt-BR'));
+ const seg=(k,t,i)=>'<button class="'+(D.to===k?'on':'')+'" data-act="nt-to" data-k="'+k+'">'+ic(i)+t+'</button>';
+ const sent=ntAll().filter(n=>n.de===S.uid).sort((a,b)=>b.em-a.em);
+ const sel=st.find(s=>s.u===D.sel);
+ const who=D.to==='all'?'<b>todos os alunos</b>':(sel?'<b>'+esc(sel.nick)+'</b>':'<b>o aluno que você escolher</b>');
+ return hdr('Notificações','Envie avisos para a turma toda ou para um aluno.')+
+ '<div class="card col"><h3 class="adh"><span class="adi b">'+ic('send')+'</span>Nova notificação</h3><div class="b sm">Quem vai receber?</div><div class="ntseg">'+seg('all','Todos os alunos','mega')+seg('one','Um aluno','user')+'</div>'+
+ (D.to==='one'?'<div class="b sm">Escolha o aluno</div><input type="text" id="nt-q" placeholder="Buscar por apelido…" value="'+esc(D.q)+'" autocomplete="off"><div class="col" style="gap:8px;max-height:300px;overflow:auto">'+(st.length?st.map(s=>'<button class="nstu'+(D.sel===s.u?' on':'')+'" data-act="nt-pick" data-u="'+esc(s.u)+'" data-ntn="'+esc(s.nick)+'" '+(D.q&&!norm(s.nick).includes(norm(D.q))?'hidden':'')+'><span class="ntav">'+esc(String(s.nick).charAt(0).toUpperCase())+'</span><span class="grow b sm">'+esc(s.nick)+'</span><span class="nck">'+(D.sel===s.u?ic('check'):'')+'</span></button>').join(''):'<p class="mut sm">Nenhum aluno cadastrado ainda.</p>')+'</div>':'')+
+ '<label class="f">Título<input type="text" id="nt-title" maxlength="80" value="'+esc(D.title)+'" placeholder="Ex.: Treino extra hoje às 19h"></label>'+
+ '<label class="f">Mensagem<textarea id="nt-text" rows="5" maxlength="500" placeholder="Escreva o aviso para os alunos">'+esc(D.text)+'</textarea></label><div class="xs mut tr" id="nt-cnt">'+D.text.length+' / 500 caracteres</div>'+
+ '<div class="notice t">'+ic('eye')+'<div>Será enviada para '+who+', com a data e a hora do envio. Os alunos veem no sino das notificações.</div></div>'+
+ '<button class="btn" data-act="nt-send">'+ic('send')+' Enviar notificação</button></div>'+
+ '<div class="sect">ENVIADAS <span class="chip">'+sent.length+'</span></div>'+
+ (sent.length?sent.map(n=>'<div class="card col"><div class="row sb" style="gap:8px;flex-wrap:nowrap"><div style="min-width:0"><div class="b">'+esc(n.titulo)+'</div><div class="xs mut">'+ntDay(n.em).toLowerCase().replace(/^./,c=>c.toUpperCase())+' · '+ntHour(n.em)+'</div></div><span class="chip '+(n.para==='todos'?'b':'y')+'">'+(n.para==='todos'?'Toda a turma':'Só: '+esc(n.paraNick||'aluno'))+'</span></div><div class="sm" style="overflow-wrap:anywhere">'+esc(n.texto||'')+'</div><div class="row" style="justify-content:flex-end"><button class="btn sm danger" data-act="nt-del" data-id="'+esc(n.id)+'">'+ic('trash')+' Apagar</button></div></div>').join(''):'<div class="empty">'+ic('bell')+'<p>Você ainda não enviou notificações.</p></div>')}
+ACT['nt-to']=t=>{ntD().to=t.dataset.k;render()};
+ACT['nt-pick']=t=>{ntD().sel=t.dataset.u;render()};
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id||t.id.indexOf('nt-')!==0)return;const D=ntD();
+ if(t.id==='nt-title')D.title=t.value;else if(t.id==='nt-text'){D.text=t.value;const c=document.getElementById('nt-cnt');if(c)c.textContent=t.value.length+' / 500 caracteres'}
+ else if(t.id==='nt-q'){D.q=t.value;const q=norm(t.value);document.querySelectorAll('[data-ntn]').forEach(r=>{r.hidden=!!q&&!norm(r.dataset.ntn).includes(q)})}});
+ACT['nt-send']=guard(async()=>{if(!S.canEdit)return;const D=ntD(),title=D.title.trim(),text=D.text.trim();
+ if(D.to==='one'&&!D.sel){toast('Escolha o aluno que vai receber.','err');return}
+ if(!title){toast('Escreva um título.','err');return}if(!text){toast('Escreva a mensagem.','err');return}
+ if(title.length>80||text.length>500){toast('Título até 80 e mensagem até 500 caracteres.','err');return}
+ const sel=students().find(s=>s.u===D.sel);if(D.to==='one'&&!sel){toast('Aluno não encontrado.','err');return}
+ const id='n_'+Date.now().toString(36)+uid8().slice(0,4);
+ const doc={de:S.uid,nick:tNick(tme()),papel:(S.entry==='admin'&&S.isOwner)?'adm':'prof',titulo:title,texto:text,para:D.to==='all'?'todos':sel.u,pu:D.to==='all'?'todos':String(sel.u).split('~')[0],paraNick:D.to==='all'?'':sel.nick,em:Date.now()};
+ await DB.set('notificacoes/'+id,doc);S.ntDraft={to:D.to,sel:'',q:'',title:'',text:''};toast('Notificação enviada.','ok');render()});
+ACT['nt-del']=t=>confirmBox('Apagar esta notificação?','Ela deixa de aparecer para os alunos.','nt-del2',{id:t.dataset.id},'Apagar',true);
+ACT['nt-del2']=guard(async t=>{closeModal();const id=t.dataset.id;const n=(S.raw.notif||{})[id];if(!n||n.de!==S.uid)return;await DB.del('notificacoes/'+id);if(DB.real){delete S.ntA[id];delete S.ntB[id];S.raw.notif=Object.assign({},S.ntA,S.ntB)}toast('Notificação apagada.','ok');render()});
+
 /* ===== PAINEL DO COMANDANTE (v3): ferramentas agrupadas ===== */
 const ADM_GRP=[['TURMA','g',[['stu','Estudantes','users'],['pres','Avaliações presenciais','check'],['rep','Relatórios','chart'],['rank','Ranking','trophy']]],
  ['CONTEÚDO','b',[['mods','Módulos','book'],['acts','Atividades','clip'],['sims','Simulações','compass'],['lib','Biblioteca visual','eye']]],
  ['JOGOS','r',[['games','Minigames','game'],['quiz','Criador de Quiz','clip']]],
  ['RECOMPENSAS','y',[['ach','Conquistas','medal'],['items','Criador de itens','star']]],
+ ['COMUNICAÇÃO','b',[['notif','Notificações','bell']]],
  ['AJUSTES','n',[['set','Configurações','gear']]]];
 function admHub(isA){return ADM_GRP.map(([n,c,L])=>{const it=L.slice();if(n==='AJUSTES'&&isA)it.push(['adm','Administração (dono)','shield']);
  return '<div class="sect">'+n+'</div><div class="hubg'+(n==='AJUSTES'&&!isA?' hubone':'')+'">'+it.map(([v,t,i])=>'<button class="hubb" data-act="ago" data-v="'+v+'"><span class="hi h-'+c+'">'+ic(i)+'</span><b>'+t+'</b></button>').join('')+'</div>'}).join('')}
@@ -3819,7 +3908,7 @@ ACT['del-me2']=async()=>{if(($('#del-in').value||'').trim().toUpperCase()!=='EXC
  catch(e){closeModal();toast('Não foi possível excluir agora ('+(e.code||e.message)+').','err',5000)}};
 
 /* ===================== PAINEL DO PROFESSOR ===================== */
-const ADM=[['ov','Visão geral','home'],['stu','Estudantes','users'],['mods','Módulos','book'],['acts','Atividades','clip'],['games','Minigames','game'],['quiz','Criador de Quiz','clip'],['sims','Simulações','compass'],['lib','Biblioteca visual','eye'],['ach','Conquistas','medal'],['items','Criador de itens','star'],['rank','Ranking','trophy'],['pres','Avaliações presenciais','check'],['rep','Relatórios','chart'],['set','Configurações','gear']];
+const ADM=[['ov','Visão geral','home'],['stu','Estudantes','users'],['mods','Módulos','book'],['acts','Atividades','clip'],['games','Minigames','game'],['quiz','Criador de Quiz','clip'],['sims','Simulações','compass'],['lib','Biblioteca visual','eye'],['ach','Conquistas','medal'],['items','Criador de itens','star'],['rank','Ranking','trophy'],['pres','Avaliações presenciais','check'],['rep','Relatórios','chart'],['notif','Notificações','bell'],['set','Configurações','gear']];
 const val=id=>{const e=document.getElementById(id);return e?e.value:''};
 const lines=id=>String(val(id)).split('\n').map(s=>s.trim()).filter(Boolean);
 const fld=(l,id,v,o)=>{o=o||{};return '<label class="f">'+l+(o.h?'<span class="h">'+o.h+'</span>':'')+(o.ta?'<textarea id="'+id+'" rows="'+(o.rows||3)+'" placeholder="'+esc(o.ph||'')+'">'+esc(v)+'</textarea>':'<input type="'+(o.type||'text')+'" id="'+id+'" value="'+esc(v)+'" placeholder="'+esc(o.ph||'')+'" '+(o.min!=null?'min="'+o.min+'"':'')+(o.max!=null?' max="'+o.max+'"':'')+'>')+'</label>'};
@@ -3838,7 +3927,7 @@ function adminShell(){
  const ADMV=isA?ADM.concat([['adm','Administração','shield']]):ADM;
  const nav=ADMV.map(([v,n,i])=>'<button class="'+(S.aview===v?'on':'')+'" data-act="ago" data-v="'+v+'">'+ic(i)+n+'</button>').join('');
  const tabs=ADMV.map(([v,n,i])=>'<button class="'+(S.aview===v?'on':'')+'" data-act="ago" data-v="'+v+'">'+ic(i)+n+'</button>').join('');
- const V={ov:aOv,stu:aStu,mods:aMods,acts:aActs,games:aGames,quiz:aQuiz,sims:aSims,lib:aLib,ach:aAch,items:aItems,rank:aRank,pres:aPres,rep:aRep,set:aSet,adm:aAdm};if(!V[S.aview]||(S.aview==='adm'&&!isA))S.aview='ov';
+ const V={ov:aOv,stu:aStu,mods:aMods,acts:aActs,games:aGames,quiz:aQuiz,sims:aSims,lib:aLib,ach:aAch,items:aItems,rank:aRank,pres:aPres,rep:aRep,notif:aNotif,set:aSet,adm:aAdm};if(!V[S.aview]||(S.aview==='adm'&&!isA))S.aview='ov';
  return '<div class="app"><aside class="side"><div class="brand"><div class="logo">'+logoSvg()+'</div><div>Soldados Socorristas<small>'+(isA?'PAINEL DO ADMINISTRADOR':'PAINEL DO PROFESSOR')+'</small></div></div>'+nav+'<div class="sp"></div><button data-act="theme">'+ic('sun')+'Tema claro/escuro</button><button data-act="ent-out">'+ic('logout')+'Sair da conta</button></aside>'+
  '<main class="main"><div class="wrap"><div class="topbar"><div class="brand"><div class="logo">'+logoSvg()+'</div><div>'+(isA?'Painel do administrador':'Painel do professor')+'<small>'+esc(tNick(tme()))+'</small></div></div><div class="row"><button class="btn sm sec" data-act="ent-out" aria-label="Trocar de perfil">'+ic('logout')+'</button><button class="btn sm sec" data-act="theme">'+ic('sun')+'</button></div></div>'+
  (S.aview==='ov'?'':'<div class="admback"><button class="btn sm sec" data-act="ago" data-v="ov">'+ic('left')+' Painel</button><span class="admsec">'+esc((ADMV.find(x=>x[0]===S.aview)||['','',''])[1])+'</span></div>')+V[S.aview]()+'</div></main></div>'}
